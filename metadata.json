@@ -1,0 +1,6 @@
+{
+  "name": "Library — Personal Resource Library",
+  "description": "A calm, personal resource library for saving, organising, and rediscovering YouTube videos, Instagram Reels, and articles in one place.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
