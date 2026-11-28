@@ -2,7 +2,7 @@ import React from 'react';
 import {Bookmark, Cloud, Folder, Heart, Inbox, Moon, Plus, Sun} from 'lucide-react';
 import {useAuth} from '../../context/AuthContext';
 import {useLibrary} from '../../context/LibraryContext';
-import {DEMO_PROFILE_AVATAR} from '../../data/demoData';
+import {PROFILE_AVATAR} from '../../data/rohitLibrary';
 import type {PrimaryTab, SyncStatus} from '../../types/library';
 
 interface AppShellProps {
@@ -177,7 +177,7 @@ export function AppShell({
             >
               <span className="relative shrink-0">
                 <img
-                  src={DEMO_PROFILE_AVATAR}
+                  src={PROFILE_AVATAR}
                   alt="Library preferences"
                   className="h-8 w-8 rounded-full object-cover ring-1 ring-[var(--astryx-border)]"
                 />
@@ -265,7 +265,7 @@ export function AppShell({
                 className="relative flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-95"
               >
                 <img
-                  src={DEMO_PROFILE_AVATAR}
+                  src={PROFILE_AVATAR}
                   alt="Profile and preferences"
                   className="h-9 w-9 rounded-full object-cover ring-1 ring-[var(--astryx-border-strong)]"
                 />

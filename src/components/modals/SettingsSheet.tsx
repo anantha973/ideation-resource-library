@@ -35,15 +35,14 @@ export function SettingsSheet({open, onClose, onOpenAuth}: SettingsSheetProps) {
     retryCloudSync,
     setTheme,
     importLibrarySnapshot,
-    restoreDemoContent,
+    restoreInitialLibrary,
     resetLibrary,
     showToast,
   } = useLibrary();
   const [confirmReset, setConfirmReset] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const userCount = resources.filter((r) => !r.isDemo).length;
-  const demoCount = resources.filter((r) => r.isDemo).length;
+  const favCount = resources.filter((r) => r.isFavourite).length;
 
   const handleExportJson = () => {
     const payload = {
@@ -238,9 +237,9 @@ export function SettingsSheet({open, onClose, onOpenAuth}: SettingsSheetProps) {
               </div>
               <div>
                 <p className="font-serif text-xl font-semibold text-[var(--astryx-text-primary)]">
-                  {userCount}
+                  {favCount}
                 </p>
-                <p className="text-[11px] text-[var(--astryx-text-secondary)]">Added by you</p>
+                <p className="text-[11px] text-[var(--astryx-text-secondary)]">Favourites</p>
               </div>
               <div>
                 <p className="font-serif text-xl font-semibold text-[var(--astryx-text-primary)]">
@@ -252,16 +251,16 @@ export function SettingsSheet({open, onClose, onOpenAuth}: SettingsSheetProps) {
             <p className="mt-3 text-xs leading-relaxed text-[var(--astryx-text-muted)]">
               {user ? (
                 <>
-                  Stored in Supabase ({demoCount} sample {demoCount === 1 ? 'item' : 'items'},{' '}
-                  {userCount} personal {userCount === 1 ? 'item' : 'items'}). You can still export a
-                  JSON backup anytime.
+                  Stored in Supabase ({resources.length} {resources.length === 1 ? 'item' : 'items'}{' '}
+                  across {collections.length} collections). You can still export a JSON backup
+                  anytime.
                 </>
               ) : (
                 <>
-                  Data is stored locally in this browser ({demoCount} sample{' '}
-                  {demoCount === 1 ? 'item' : 'items'}, {userCount} personal{' '}
-                  {userCount === 1 ? 'item' : 'items'}). Sign in above to sync across devices, or
-                  export a JSON backup anytime.
+                  Data is stored locally in this browser ({resources.length}{' '}
+                  {resources.length === 1 ? 'item' : 'items'} across {collections.length}{' '}
+                  collections). Sign in above to sync across devices, or export a JSON backup
+                  anytime.
                 </>
               )}
             </p>
@@ -304,14 +303,14 @@ export function SettingsSheet({open, onClose, onOpenAuth}: SettingsSheetProps) {
             <button
               type="button"
               onClick={() => {
-                restoreDemoContent();
+                restoreInitialLibrary();
                 onClose();
               }}
               className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-[var(--astryx-border)] bg-[var(--astryx-bg-surface)] px-4 py-3 text-left text-sm font-medium text-[var(--astryx-text-primary)] transition-colors hover:bg-[var(--astryx-bg-subtle)]"
             >
               <span className="flex items-center gap-3">
                 <RotateCcw size={17} className="text-[var(--astryx-accent)]" />
-                <span>Restore sample demo content</span>
+                <span>Restore curated library</span>
               </span>
             </button>
 
@@ -334,8 +333,8 @@ export function SettingsSheet({open, onClose, onOpenAuth}: SettingsSheetProps) {
         title="Reset your library?"
         description={
           user
-            ? 'This clears all saved resources, collections, and notes in your cloud library. You can restore sample demo content at any time.'
-            : 'This clears all saved resources, collections, and notes stored in this browser. You can restore sample demo content at any time.'
+            ? 'This clears all saved resources, collections, and notes in your cloud library. You can restore the curated library at any time.'
+            : 'This clears all saved resources, collections, and notes stored in this browser. You can restore the curated library at any time.'
         }
         confirmLabel="Reset library"
         destructive

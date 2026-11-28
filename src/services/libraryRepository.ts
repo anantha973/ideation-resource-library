@@ -1,19 +1,23 @@
-import {createDemoCollections, createDemoResources, createDemoTags} from '../data/demoData';
+import {
+  createInitialCollections,
+  createInitialResources,
+  createInitialTags,
+} from '../data/rohitLibrary';
 import type {LibrarySnapshot, ThemeMode} from '../types/library';
 
-const STORAGE_KEY = 'personal_resource_library_v1';
+const LEGACY_STORAGE_KEY = 'personal_resource_library_v1';
+const STORAGE_KEY = 'personal_resource_library_v2';
 const THEME_KEY = 'personal_resource_library_theme_v1';
 const CLOUD_CACHE_PREFIX = 'personal_resource_library_cloud_v1_';
 
 /**
  * Clean persistence contract designed so LocalStorageLibraryRepository
- * can be swapped with a Firebase Firestore adapter in Phase 2 without
- * changing application screens or UI components.
+ * works seamlessly alongside SupabaseRepository.
  */
 export interface LibraryRepository {
   loadSnapshot(): LibrarySnapshot;
   saveSnapshot(snapshot: LibrarySnapshot): void;
-  restoreDemoData(current: LibrarySnapshot): LibrarySnapshot;
+  restoreInitialData(current: LibrarySnapshot): LibrarySnapshot;
   resetAll(): LibrarySnapshot;
   loadTheme(): ThemeMode;
   saveTheme(mode: ThemeMode): void;
@@ -39,17 +43,57 @@ class LocalStorageLibraryRepository implements LibraryRepository {
         }
       }
     } catch {
-      // Corrupted or unavailable storage falls back cleanly to initial demo seed
+      // Corrupted or unavailable storage falls back cleanly to curated library
     }
 
-    const seeded: LibrarySnapshot = {
-      resources: createDemoResources(),
-      collections: createDemoCollections(),
-      tags: createDemoTags(),
+    const initial = this.buildInitialSnapshotWithLegacyUserItems();
+    this.saveSnapshot(initial);
+    return initial;
+  }
+
+  private buildInitialSnapshotWithLegacyUserItems(): LibrarySnapshot {
+    const baseTags = createInitialTags();
+    const baseCollections = createInitialCollections();
+    const baseResources = createInitialResources();
+
+    try {
+      const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacyRaw) {
+        const parsed = JSON.parse(legacyRaw) as Partial<LibrarySnapshot>;
+        const legacyResources = Array.isArray(parsed.resources)
+          ? parsed.resources.filter((r) => !r.isDemo)
+          : [];
+        const legacyCollections = Array.isArray(parsed.collections)
+          ? parsed.collections.filter((c) => !c.isDemo)
+          : [];
+        const legacyTags = Array.isArray(parsed.tags) ? parsed.tags : [];
+
+        if (legacyResources.length > 0 || legacyCollections.length > 0) {
+          const seenUrls = new Set(baseResources.map((r) => r.canonicalUrl));
+          const extraResources = legacyResources.filter((r) => !seenUrls.has(r.canonicalUrl));
+          const seenColIds = new Set(baseCollections.map((c) => c.id));
+          const extraCollections = legacyCollections.filter((c) => !seenColIds.has(c.id));
+          const seenTagIds = new Set(baseTags.map((t) => t.id));
+          const extraTags = legacyTags.filter((t) => !seenTagIds.has(t.id));
+
+          return {
+            resources: [...extraResources, ...baseResources],
+            collections: [...extraCollections, ...baseCollections],
+            tags: [...baseTags, ...extraTags],
+            seeded: true,
+          };
+        }
+      }
+    } catch {
+      // Ignore legacy parse errors
+    }
+
+    return {
+      resources: baseResources,
+      collections: baseCollections,
+      tags: baseTags,
       seeded: true,
     };
-    this.saveSnapshot(seeded);
-    return seeded;
   }
 
   saveSnapshot(snapshot: LibrarySnapshot): void {
@@ -60,30 +104,27 @@ class LocalStorageLibraryRepository implements LibraryRepository {
     }
   }
 
-  restoreDemoData(current: LibrarySnapshot): LibrarySnapshot {
-    const demoTags = createDemoTags();
-    const demoCollections = createDemoCollections();
-    const demoResources = createDemoResources();
-
-    const userResources = current.resources.filter((r) => !r.isDemo);
-    const userCollections = current.collections.filter((c) => !c.isDemo);
+  restoreInitialData(current: LibrarySnapshot): LibrarySnapshot {
+    const initialTags = createInitialTags();
+    const initialCollections = createInitialCollections();
+    const initialResources = createInitialResources();
 
     const existingTagNames = new Set(current.tags.map((t) => t.name.toLowerCase()));
     const mergedTags = [
       ...current.tags,
-      ...demoTags.filter((t) => !existingTagNames.has(t.name.toLowerCase())),
+      ...initialTags.filter((t) => !existingTagNames.has(t.name.toLowerCase())),
     ];
 
-    const userCanonicalUrls = new Set(userResources.map((r) => r.canonicalUrl));
+    const existingUrls = new Set(current.resources.map((r) => r.canonicalUrl));
     const mergedResources = [
-      ...userResources,
-      ...demoResources.filter((r) => !userCanonicalUrls.has(r.canonicalUrl)),
+      ...current.resources,
+      ...initialResources.filter((r) => !existingUrls.has(r.canonicalUrl)),
     ];
 
-    const userColIds = new Set(userCollections.map((c) => c.id));
+    const existingColIds = new Set(current.collections.map((c) => c.id));
     const mergedCollections = [
-      ...userCollections,
-      ...demoCollections.filter((c) => !userColIds.has(c.id)),
+      ...current.collections,
+      ...initialCollections.filter((c) => !existingColIds.has(c.id)),
     ];
 
     const next: LibrarySnapshot = {
@@ -163,13 +204,13 @@ export function saveCloudCache(userId: string, snapshot: LibrarySnapshot): void 
 
 export function clearLocalPersonalItems(): void {
   try {
-    const seeded: LibrarySnapshot = {
-      resources: createDemoResources(),
-      collections: createDemoCollections(),
-      tags: createDemoTags(),
+    const clean: LibrarySnapshot = {
+      resources: createInitialResources(),
+      collections: createInitialCollections(),
+      tags: createInitialTags(),
       seeded: true,
     };
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
   } catch {
     // Ignore storage write failures
   }

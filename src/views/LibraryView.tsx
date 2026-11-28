@@ -58,7 +58,7 @@ export function LibraryView({
     bulkMarkConsumed,
     bulkSetFavourite,
     bulkDeleteResources,
-    restoreDemoContent,
+    restoreInitialLibrary,
   } = useLibrary();
 
   const [videoStatusFilter, setVideoStatusFilter] = useState<'all' | 'unwatched' | 'in_progress' | 'watched'>('all');
@@ -158,8 +158,8 @@ export function LibraryView({
           description="Save videos, reels, links and articles to build your personal calm collection."
           actionLabel="Save something"
           onAction={onOpenAdd}
-          secondaryActionLabel="Load sample demo library"
-          onSecondaryAction={restoreDemoContent}
+          secondaryActionLabel="Restore curated library"
+          onSecondaryAction={restoreInitialLibrary}
         />
       </div>
     );

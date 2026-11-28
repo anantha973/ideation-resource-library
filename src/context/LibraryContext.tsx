@@ -216,7 +216,7 @@ interface LibraryContextValue {
     incoming: Partial<LibrarySnapshot>,
     mode?: 'merge' | 'replace',
   ) => {addedCount: number; skippedDuplicates: number};
-  restoreDemoContent: () => void;
+  restoreInitialLibrary: () => void;
   resetLibrary: () => void;
 }
 
@@ -316,7 +316,9 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
               theme: themeRef.current,
             }),
           ]);
-          const personalCount = finalSnapshot.resources.filter((r) => !r.isDemo).length;
+          const personalCount = finalSnapshot.resources.filter(
+            (r) => !r.isDemo && !r.id.startsWith('res_rohit_'),
+          ).length;
           if (personalCount > 0) {
             clearLocalPersonalItems();
             showToast(
@@ -325,9 +327,13 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
             );
           }
         } else {
-          // Existing cloud user: merge any personal items created locally while signed out
-          const localPersonalResources = localSnapshot.resources.filter((r) => !r.isDemo);
-          const localPersonalCollections = localSnapshot.collections.filter((c) => !c.isDemo);
+          // Existing cloud user: merge only user-added local items created while signed out
+          const localPersonalResources = localSnapshot.resources.filter(
+            (r) => !r.isDemo && !r.id.startsWith('res_rohit_'),
+          );
+          const localPersonalCollections = localSnapshot.collections.filter(
+            (c) => !c.isDemo && !c.id.startsWith('col_rohit_'),
+          );
           if (localPersonalResources.length > 0 || localPersonalCollections.length > 0) {
             const merged = mergeLibrarySnapshots(
               cloud.snapshot,
@@ -1109,8 +1115,8 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
     [runCloudSync],
   );
 
-  const restoreDemoContent = useCallback(() => {
-    const next = libraryRepository.restoreDemoData(snapshotRef.current);
+  const restoreInitialLibrary = useCallback(() => {
+    const next = libraryRepository.restoreInitialData(snapshotRef.current);
     setSnapshot(next);
     runCloudSync(async (userId) => {
       await Promise.all([
@@ -1120,7 +1126,7 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
         supabaseRepository.savePreferences(userId, {seeded: true}),
       ]);
     });
-    showToast('Demo content restored', 'success');
+    showToast('Curated library restored', 'success');
   }, [runCloudSync, showToast]);
 
   const resetLibrary = useCallback(() => {
@@ -1175,7 +1181,7 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
       bulkMarkInboxOrganised,
       bulkDeleteResources,
       importLibrarySnapshot,
-      restoreDemoContent,
+      restoreInitialLibrary,
       resetLibrary,
     }),
     [
@@ -1212,7 +1218,7 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
       bulkMarkInboxOrganised,
       bulkDeleteResources,
       importLibrarySnapshot,
-      restoreDemoContent,
+      restoreInitialLibrary,
       resetLibrary,
     ],
   );
