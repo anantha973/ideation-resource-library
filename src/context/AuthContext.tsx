@@ -16,6 +16,7 @@ interface AuthContextValue {
   signInWithPassword: (email: string, password: string) => Promise<AuthActionResult>;
   signUpWithPassword: (email: string, password: string) => Promise<AuthActionResult>;
   signInWithMagicLink: (email: string) => Promise<AuthActionResult>;
+  verifyEmailOtp: (email: string, token: string) => Promise<AuthActionResult>;
   signOut: () => Promise<void>;
 }
 
@@ -111,6 +112,7 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
     const {error} = await supabase.auth.signInWithOtp({
       email: email.trim(),
       options: {
+        shouldCreateUser: true,
         emailRedirectTo: window.location.origin,
       },
     });
@@ -120,9 +122,27 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
     return {
       ok: true,
       needsEmailConfirmation: true,
-      message: 'Magic link sent! Open the link in your email on this device to sign in.',
+      message: 'Verification email sent! Tap the link in your inbox to continue.',
     };
   }, []);
+
+  const verifyEmailOtp = useCallback(
+    async (email: string, token: string): Promise<AuthActionResult> => {
+      if (!supabase) {
+        return {ok: false, message: 'Supabase environment variables are not configured.'};
+      }
+      const {error} = await supabase.auth.verifyOtp({
+        email: email.trim(),
+        token: token.trim(),
+        type: 'email',
+      });
+      if (error) {
+        return {ok: false, message: error.message};
+      }
+      return {ok: true};
+    },
+    [],
+  );
 
   const signOut = useCallback(async () => {
     if (!supabase) return;
@@ -138,9 +158,18 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
       signInWithPassword,
       signUpWithPassword,
       signInWithMagicLink,
+      verifyEmailOtp,
       signOut,
     }),
-    [session, loading, signInWithPassword, signUpWithPassword, signInWithMagicLink, signOut],
+    [
+      session,
+      loading,
+      signInWithPassword,
+      signUpWithPassword,
+      signInWithMagicLink,
+      verifyEmailOtp,
+      signOut,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

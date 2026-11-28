@@ -183,7 +183,7 @@ export function SettingsSheet({open, onClose, onOpenAuth}: SettingsSheetProps) {
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--astryx-accent)] px-4 py-2 text-sm font-semibold text-[var(--astryx-accent-ink)] transition-colors hover:bg-[var(--astryx-accent-hover)]"
                 >
                   <LogIn size={16} />
-                  <span>{isConfigured ? 'Sign in / Create account' : 'Supabase setup guide'}</span>
+                  <span>{isConfigured ? 'Sign in with email' : 'Supabase setup guide'}</span>
                 </button>
               )}
             </div>
