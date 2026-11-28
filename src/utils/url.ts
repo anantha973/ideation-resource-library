@@ -46,6 +46,12 @@ export function isSafeMediaSrc(src: string | null | undefined): boolean {
   }
 }
 
+export function extractFirstUrl(text: string): string | null {
+  const match = text.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/i);
+  if (!match) return null;
+  return match[0].replace(/[),.;!?]+$/, '');
+}
+
 export function normalizeUrl(raw: string): string {
   const withProto = ensureHttpProtocol(raw);
   try {
@@ -61,25 +67,29 @@ export function normalizeUrl(raw: string): string {
       const id = url.pathname.split('/').filter(Boolean)[0];
       if (id) return `https://youtube.com/watch?v=${id}`;
     }
-    if (host === 'youtube.com' || host === 'music.youtube.com') {
-      if (url.pathname.startsWith('/shorts/')) {
-        const id = url.pathname.split('/').filter(Boolean)[1];
-        if (id) return `https://youtube.com/shorts/${id}`;
+    if (
+      host === 'youtube.com' ||
+      host === 'music.youtube.com' ||
+      host === 'youtube-nocookie.com'
+    ) {
+      const parts = url.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'shorts' && parts[1]) {
+        return `https://youtube.com/shorts/${parts[1]}`;
       }
-      if (url.pathname.startsWith('/embed/')) {
-        const id = url.pathname.split('/').filter(Boolean)[1];
-        if (id) return `https://youtube.com/watch?v=${id}`;
+      if ((parts[0] === 'embed' || parts[0] === 'live') && parts[1]) {
+        return `https://youtube.com/watch?v=${parts[1]}`;
       }
       const v = url.searchParams.get('v');
       if (v) return `https://youtube.com/watch?v=${v}`;
     }
 
-    // Normalise Instagram Reels links
+    // Normalise Instagram Reels & post links while preserving /p/ vs /reel/
     if (host === 'instagram.com') {
       const parts = url.pathname.split('/').filter(Boolean);
-      const reelIdx = parts.findIndex((p) => p === 'reel' || p === 'reels' || p === 'p');
-      if (reelIdx !== -1 && parts[reelIdx + 1]) {
-        return `https://instagram.com/reel/${parts[reelIdx + 1]}`;
+      const mediaIdx = parts.findIndex((p) => p === 'reel' || p === 'reels' || p === 'p');
+      if (mediaIdx !== -1 && parts[mediaIdx + 1]) {
+        const segment = parts[mediaIdx] === 'p' ? 'p' : 'reel';
+        return `https://instagram.com/${segment}/${parts[mediaIdx + 1]}`;
       }
     }
 

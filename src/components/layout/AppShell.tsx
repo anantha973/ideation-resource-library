@@ -1,8 +1,9 @@
 import React from 'react';
-import {Bookmark, Folder, Heart, Inbox, Moon, Plus, Sun} from 'lucide-react';
+import {Bookmark, Cloud, Folder, Heart, Inbox, Moon, Plus, Sun} from 'lucide-react';
+import {useAuth} from '../../context/AuthContext';
 import {useLibrary} from '../../context/LibraryContext';
 import {DEMO_PROFILE_AVATAR} from '../../data/demoData';
-import type {PrimaryTab} from '../../types/library';
+import type {PrimaryTab, SyncStatus} from '../../types/library';
 
 interface AppShellProps {
   activeTab: PrimaryTab;
@@ -10,8 +11,24 @@ interface AppShellProps {
   onSelectTab: (tab: PrimaryTab) => void;
   onOpenAdd: () => void;
   onOpenSettings: () => void;
+  onOpenAuth: () => void;
   onSelectCollectionShortcut: (collectionId: string) => void;
   children: React.ReactNode;
+}
+
+function getSyncSubtitle(syncStatus: SyncStatus, isConfigured: boolean): string {
+  switch (syncStatus) {
+    case 'loading':
+      return 'Loading cloud library…';
+    case 'syncing':
+      return 'Syncing changes…';
+    case 'synced':
+      return 'Synced across devices';
+    case 'error':
+      return 'Sync issue — tap to retry';
+    case 'local':
+      return isConfigured ? 'Local only · tap to sync' : 'Preferences & data';
+  }
 }
 
 export function AppShell({
@@ -20,10 +37,12 @@ export function AppShell({
   onSelectTab,
   onOpenAdd,
   onOpenSettings,
+  onOpenAuth,
   onSelectCollectionShortcut,
   children,
 }: AppShellProps) {
-  const {resources, collections, theme, toggleTheme} = useLibrary();
+  const {user, isConfigured} = useAuth();
+  const {resources, collections, theme, toggleTheme, syncStatus} = useLibrary();
 
   const inboxCount = resources.filter((r) => r.isInbox).length;
   const favCount = resources.filter((r) => r.isFavourite).length;
@@ -137,37 +156,64 @@ export function AppShell({
           </div>
         )}
 
-        {/* Sidebar Footer: Theme Toggle + Preferences */}
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--astryx-border)] pt-4">
-          <button
-            type="button"
-            onClick={onOpenSettings}
-            className="flex min-h-[44px] flex-1 items-center gap-2.5 rounded-2xl px-2 py-1.5 text-left transition-colors hover:bg-[var(--astryx-bg-subtle)]"
-          >
-            <img
-              src={DEMO_PROFILE_AVATAR}
-              alt="Library preferences"
-              className="h-8 w-8 rounded-full object-cover ring-1 ring-[var(--astryx-border)]"
-            />
-            <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-[var(--astryx-text-primary)]">
-                Personal Space
-              </p>
-              <p className="truncate text-[11px] text-[var(--astryx-text-muted)]">
-                Preferences & data
-              </p>
-            </div>
-          </button>
+        {/* Sidebar Footer: Cloud Sync CTA + Theme Toggle + Preferences */}
+        <div className="mt-auto space-y-2 border-t border-[var(--astryx-border)] pt-4">
+          {!user && isConfigured && (
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-2xl border border-[var(--astryx-accent)]/35 bg-[var(--astryx-accent-soft)]/70 px-3 py-2 text-xs font-semibold text-[var(--astryx-accent)] transition-colors hover:bg-[var(--astryx-accent-soft)]"
+            >
+              <Cloud size={15} />
+              <span>Sign in to sync</span>
+            </button>
+          )}
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[var(--astryx-text-secondary)] transition-colors hover:bg-[var(--astryx-bg-subtle)] hover:text-[var(--astryx-text-primary)]"
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className="flex min-h-[44px] flex-1 items-center gap-2.5 rounded-2xl px-2 py-1.5 text-left transition-colors hover:bg-[var(--astryx-bg-subtle)]"
+            >
+              <span className="relative shrink-0">
+                <img
+                  src={DEMO_PROFILE_AVATAR}
+                  alt="Library preferences"
+                  className="h-8 w-8 rounded-full object-cover ring-1 ring-[var(--astryx-border)]"
+                />
+                {user && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-[var(--astryx-bg-surface)] ${
+                      syncStatus === 'error'
+                        ? 'bg-[var(--astryx-danger)]'
+                        : syncStatus === 'syncing' || syncStatus === 'loading'
+                          ? 'bg-[var(--astryx-status-progress)]'
+                          : 'bg-[var(--astryx-status-done)]'
+                    }`}
+                  />
+                )}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-[var(--astryx-text-primary)]">
+                  {user?.email || 'Personal Space'}
+                </p>
+                <p className="truncate text-[11px] text-[var(--astryx-text-muted)]">
+                  {getSyncSubtitle(syncStatus, isConfigured)}
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[var(--astryx-text-secondary)] transition-colors hover:bg-[var(--astryx-bg-subtle)] hover:text-[var(--astryx-text-primary)]"
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -192,6 +238,17 @@ export function AppShell({
             </button>
 
             <div className="flex items-center gap-1.5">
+              {!user && isConfigured && (
+                <button
+                  type="button"
+                  onClick={onOpenAuth}
+                  className="flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--astryx-accent)]/35 bg-[var(--astryx-accent-soft)]/80 px-3 py-1.5 text-xs font-semibold text-[var(--astryx-accent)] transition-colors hover:bg-[var(--astryx-accent-soft)]"
+                >
+                  <Cloud size={14} />
+                  <span>Sign in</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -205,13 +262,25 @@ export function AppShell({
                 type="button"
                 onClick={onOpenSettings}
                 aria-label="Open library preferences"
-                className="flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-95"
+                className="relative flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-95"
               >
                 <img
                   src={DEMO_PROFILE_AVATAR}
                   alt="Profile and preferences"
                   className="h-9 w-9 rounded-full object-cover ring-1 ring-[var(--astryx-border-strong)]"
                 />
+                {user && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-1 bottom-1 h-2.5 w-2.5 rounded-full ring-2 ring-[var(--astryx-bg-canvas)] ${
+                      syncStatus === 'error'
+                        ? 'bg-[var(--astryx-danger)]'
+                        : syncStatus === 'syncing' || syncStatus === 'loading'
+                          ? 'bg-[var(--astryx-status-progress)]'
+                          : 'bg-[var(--astryx-status-done)]'
+                    }`}
+                  />
+                )}
               </button>
             </div>
           </header>

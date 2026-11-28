@@ -4,6 +4,7 @@ import {
   Film,
   Globe,
   Heart,
+  ListChecks,
   Play,
   Search,
   SlidersHorizontal,
@@ -14,6 +15,7 @@ import {
   ReelTileCard,
   VideoListCard,
 } from '../components/cards/ResourceCards';
+import {BulkActionBar, SelectableCard} from '../components/ui/BulkActionBar';
 import {ConfirmDialog} from '../components/ui/ConfirmDialog';
 import {EmptyState} from '../components/ui/EmptyState';
 import {ResilientImage} from '../components/ui/ResilientImage';
@@ -47,15 +49,24 @@ export function LibraryView({
   const {
     resources,
     collections,
+    tags,
     toggleFavourite,
     quickToggleConsumed,
     deleteResource,
+    bulkAssignCollection,
+    bulkAddTag,
+    bulkMarkConsumed,
+    bulkSetFavourite,
+    bulkDeleteResources,
     restoreDemoContent,
   } = useLibrary();
 
   const [videoStatusFilter, setVideoStatusFilter] = useState<'all' | 'unwatched' | 'in_progress' | 'watched'>('all');
   const [blogStatusFilter, setBlogStatusFilter] = useState<'all' | 'unread' | 'in_progress' | 'read'>('all');
   const [pendingDelete, setPendingDelete] = useState<Resource | null>(null);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
 
   const sortedByRecent = useMemo(
     () =>
@@ -99,6 +110,34 @@ export function LibraryView({
     [sortedByRecent],
   );
 
+  const visibleSelectableItems = useMemo(() => {
+    if (activeSubTab === 'videos') return videos;
+    if (activeSubTab === 'reels') return reels;
+    if (activeSubTab === 'blogs') return blogs;
+    return sortedByRecent.slice(0, 8);
+  }, [activeSubTab, videos, reels, blogs, sortedByRecent]);
+
+  const activeSelectedIds = useMemo(() => {
+    const valid = new Set(visibleSelectableItems.map((i) => i.id));
+    return selectedIds.filter((id) => valid.has(id));
+  }, [visibleSelectableItems, selectedIds]);
+
+  const toggleSelectItem = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const exitSelectMode = () => {
+    setSelectMode(false);
+    setSelectedIds([]);
+  };
+
+  const handleSubTabChange = (tab: LibrarySubTab) => {
+    exitSelectMode();
+    onChangeSubTab(tab);
+  };
+
   const filterTabs: Array<{
     id: LibrarySubTab;
     label: string;
@@ -130,13 +169,30 @@ export function LibraryView({
     <div className="space-y-6">
       {/* Editorial Hero Header — matches Mockup 1 & 2 */}
       <section className="space-y-4">
-        <div>
-          <h1 className="font-serif text-[34px] font-semibold leading-[1.12] tracking-tight text-[var(--astryx-text-primary)] sm:text-[40px]">
-            Your library
-          </h1>
-          <p className="mt-1.5 font-serif text-[15px] text-[var(--astryx-text-secondary)] sm:text-base">
-            A little space for everything worth keeping.
-          </p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h1 className="font-serif text-[34px] font-semibold leading-[1.12] tracking-tight text-[var(--astryx-text-primary)] sm:text-[40px]">
+              Your library
+            </h1>
+            <p className="mt-1.5 font-serif text-[15px] text-[var(--astryx-text-secondary)] sm:text-base">
+              A little space for everything worth keeping.
+            </p>
+          </div>
+
+          {visibleSelectableItems.length > 0 && (
+            <button
+              type="button"
+              onClick={() => (selectMode ? exitSelectMode() : setSelectMode(true))}
+              className={`mt-1 flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                selectMode
+                  ? 'bg-[var(--astryx-accent)] text-[var(--astryx-accent-ink)]'
+                  : 'bg-[var(--astryx-bg-subtle)] text-[var(--astryx-text-primary)] hover:bg-[var(--astryx-border)]'
+              }`}
+            >
+              <ListChecks size={14} />
+              <span>{selectMode ? 'Done' : 'Select'}</span>
+            </button>
+          )}
         </div>
 
         {/* Search Input Trigger + Filter Sheet Button */}
@@ -182,8 +238,8 @@ export function LibraryView({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => onChangeSubTab(tab.id)}
-                className={`flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-150 whitespace-nowrap ${
+                onClick={() => handleSubTabChange(tab.id)}
+                className={`flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-150 whitespace-nowrap ${
                   active
                     ? 'bg-[var(--astryx-accent)] text-[var(--astryx-accent-ink)] shadow-xs'
                     : 'bg-[var(--astryx-bg-subtle)] text-[var(--astryx-text-primary)] hover:bg-[var(--astryx-border)]'
@@ -221,11 +277,19 @@ export function LibraryView({
 
             <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
               {sortedByRecent.slice(0, 8).map((resource) => (
-                <RecentEditorialCard
+                <SelectableCard
                   key={resource.id}
-                  resource={resource}
-                  onSelect={onSelectResource}
-                />
+                  selectMode={selectMode}
+                  selected={activeSelectedIds.includes(resource.id)}
+                  title={resource.title}
+                  onToggle={() => toggleSelectItem(resource.id)}
+                  badgePosition="top-left"
+                >
+                  <RecentEditorialCard
+                    resource={resource}
+                    onSelect={onSelectResource}
+                  />
+                </SelectableCard>
               ))}
             </div>
           </section>
@@ -408,14 +472,23 @@ export function LibraryView({
           ) : (
             <div className="flex flex-col gap-3">
               {videos.map((video) => (
-                <VideoListCard
+                <SelectableCard
                   key={video.id}
-                  resource={video}
-                  onSelect={onSelectResource}
-                  onToggleWatched={quickToggleConsumed}
-                  onToggleFavourite={toggleFavourite}
-                  onRequestDelete={setPendingDelete}
-                />
+                  selectMode={selectMode}
+                  selected={activeSelectedIds.includes(video.id)}
+                  title={video.title}
+                  onToggle={() => toggleSelectItem(video.id)}
+                  roundedClass="rounded-[18px]"
+                  badgePosition="top-left"
+                >
+                  <VideoListCard
+                    resource={video}
+                    onSelect={onSelectResource}
+                    onToggleWatched={quickToggleConsumed}
+                    onToggleFavourite={toggleFavourite}
+                    onRequestDelete={setPendingDelete}
+                  />
+                </SelectableCard>
               ))}
             </div>
           )}
@@ -447,12 +520,19 @@ export function LibraryView({
           ) : (
             <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-4">
               {reels.map((reel) => (
-                <ReelTileCard
+                <SelectableCard
                   key={reel.id}
-                  resource={reel}
-                  onSelect={onSelectResource}
-                  onToggleFavourite={toggleFavourite}
-                />
+                  selectMode={selectMode}
+                  selected={activeSelectedIds.includes(reel.id)}
+                  title={reel.title}
+                  onToggle={() => toggleSelectItem(reel.id)}
+                >
+                  <ReelTileCard
+                    resource={reel}
+                    onSelect={onSelectResource}
+                    onToggleFavourite={toggleFavourite}
+                  />
+                </SelectableCard>
               ))}
             </div>
           )}
@@ -504,18 +584,64 @@ export function LibraryView({
           ) : (
             <div className="flex flex-col gap-3.5">
               {blogs.map((blog) => (
-                <BlogEditorialCard
+                <SelectableCard
                   key={blog.id}
-                  resource={blog}
-                  onSelect={onSelectResource}
-                  onToggleRead={quickToggleConsumed}
-                  onToggleFavourite={toggleFavourite}
-                />
+                  selectMode={selectMode}
+                  selected={activeSelectedIds.includes(blog.id)}
+                  title={blog.title}
+                  onToggle={() => toggleSelectItem(blog.id)}
+                >
+                  <BlogEditorialCard
+                    resource={blog}
+                    onSelect={onSelectResource}
+                    onToggleRead={quickToggleConsumed}
+                    onToggleFavourite={toggleFavourite}
+                  />
+                </SelectableCard>
               ))}
             </div>
           )}
         </section>
       )}
+
+      <BulkActionBar
+        selectedCount={activeSelectedIds.length}
+        totalCount={visibleSelectableItems.length}
+        collections={collections}
+        tags={tags}
+        onSelectAll={() => setSelectedIds(visibleSelectableItems.map((i) => i.id))}
+        onClearSelection={exitSelectMode}
+        onMoveToCollection={(colId) => {
+          bulkAssignCollection(activeSelectedIds, colId);
+          exitSelectMode();
+        }}
+        onAddTag={(tagName) => {
+          bulkAddTag(activeSelectedIds, tagName);
+        }}
+        onMarkConsumed={() => {
+          bulkMarkConsumed(activeSelectedIds, true);
+          exitSelectMode();
+        }}
+        onFavourite={() => {
+          bulkSetFavourite(activeSelectedIds, true);
+          exitSelectMode();
+        }}
+        onRequestDelete={() => setConfirmBulkDelete(true)}
+      />
+
+      <ConfirmDialog
+        open={confirmBulkDelete}
+        title={`Delete ${activeSelectedIds.length} ${activeSelectedIds.length === 1 ? 'item' : 'items'}?`}
+        description="The selected resources and their personal notes will be permanently removed from your library."
+        confirmLabel="Delete selected"
+        destructive
+        onCancel={() => setConfirmBulkDelete(false)}
+        onConfirm={() => {
+          bulkDeleteResources(activeSelectedIds);
+          setConfirmBulkDelete(false);
+          exitSelectMode();
+        }}
+      />
 
       <ConfirmDialog
         open={Boolean(pendingDelete)}

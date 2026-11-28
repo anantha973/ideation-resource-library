@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {AppShell} from './components/layout/AppShell';
 import {AddResourceSheet} from './components/modals/AddResourceSheet';
+import {AuthModal} from './components/modals/AuthModal';
 import {FilterSheet} from './components/modals/FilterSheet';
 import {SettingsSheet} from './components/modals/SettingsSheet';
 import {Toast} from './components/ui/Toast';
@@ -17,6 +18,8 @@ const DEFAULT_FILTERS: SearchFilters = {
   contentType: 'all',
   platform: 'all',
   status: 'all',
+  collectionId: 'all',
+  tagId: 'all',
   favouritesOnly: false,
   sortBy: 'recent',
 };
@@ -33,6 +36,7 @@ export default function App() {
   const [addInitialCollectionId, setAddInitialCollectionId] = useState<string | null>(null);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
 
   const handleSelectTab = (tab: PrimaryTab) => {
     setActiveTab(tab);
@@ -80,6 +84,7 @@ export default function App() {
         onSelectTab={handleSelectTab}
         onOpenAdd={() => handleOpenAdd(selectedCollectionId)}
         onOpenSettings={() => setSettingsOpen(true)}
+        onOpenAuth={() => setAuthOpen(true)}
         onSelectCollectionShortcut={handleOpenCollection}
       >
         {selectedResourceId ? (
@@ -87,6 +92,11 @@ export default function App() {
             resourceId={selectedResourceId}
             onBack={() => setSelectedResourceId(null)}
             onOpenCollection={handleOpenCollection}
+            onFilterByTag={(tagId) => {
+              setSelectedResourceId(null);
+              setFilters({...DEFAULT_FILTERS, tagId});
+              setSearchOpen(true);
+            }}
           />
         ) : searchOpen ? (
           <SearchView
@@ -155,7 +165,16 @@ export default function App() {
         onClose={() => setFilterSheetOpen(false)}
       />
 
-      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <SettingsSheet
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        onOpenAuth={() => {
+          setSettingsOpen(false);
+          setAuthOpen(true);
+        }}
+      />
+
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
 
       <Toast />
     </>

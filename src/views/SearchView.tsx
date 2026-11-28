@@ -30,7 +30,7 @@ export function SearchView({
   onSelectResource,
   onBack,
 }: SearchViewProps) {
-  const {resources, tags, toggleFavourite} = useLibrary();
+  const {resources, collections, tags, toggleFavourite} = useLibrary();
 
   const tagMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -43,6 +43,8 @@ export function SearchView({
     if (filters.contentType !== 'all') count++;
     if (filters.platform !== 'all') count++;
     if (filters.status !== 'all') count++;
+    if (filters.collectionId !== 'all') count++;
+    if (filters.tagId !== 'all') count++;
     if (filters.favouritesOnly) count++;
     if (filters.sortBy !== 'recent') count++;
     return count;
@@ -56,6 +58,12 @@ export function SearchView({
         return false;
       }
       if (filters.platform !== 'all' && item.sourcePlatform !== filters.platform) {
+        return false;
+      }
+      if (filters.collectionId !== 'all' && item.collectionId !== filters.collectionId) {
+        return false;
+      }
+      if (filters.tagId !== 'all' && !item.tagIds.includes(filters.tagId)) {
         return false;
       }
       if (filters.favouritesOnly && !item.isFavourite) {
@@ -74,12 +82,13 @@ export function SearchView({
       if (!q) return true;
 
       const titleMatch = item.title.toLowerCase().includes(q);
+      const descMatch = (item.description || '').toLowerCase().includes(q);
       const creatorMatch = (item.creator || '').toLowerCase().includes(q);
       const domainMatch = getDisplayDomain(item.originalUrl).toLowerCase().includes(q);
       const notesMatch = item.personalNotes.toLowerCase().includes(q);
       const tagMatch = item.tagIds.some((id) => (tagMap.get(id) || '').includes(q));
 
-      return titleMatch || creatorMatch || domainMatch || notesMatch || tagMatch;
+      return titleMatch || descMatch || creatorMatch || domainMatch || notesMatch || tagMatch;
     });
 
     return [...filtered].sort((a, b) => {
@@ -99,9 +108,18 @@ export function SearchView({
       contentType: 'all',
       platform: 'all',
       status: 'all',
+      collectionId: 'all',
+      tagId: 'all',
       favouritesOnly: false,
       sortBy: 'recent',
     });
+
+  const activeCollectionName =
+    filters.collectionId !== 'all'
+      ? collections.find((c) => c.id === filters.collectionId)?.name
+      : null;
+  const activeTagName =
+    filters.tagId !== 'all' ? tags.find((t) => t.id === filters.tagId)?.name : null;
 
   return (
     <div className="space-y-5">
@@ -191,6 +209,32 @@ export function SearchView({
           );
         })}
       </div>
+
+      {/* Active Collection / Tag Chips */}
+      {(activeCollectionName || activeTagName) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {activeCollectionName && (
+            <button
+              type="button"
+              onClick={() => onChangeFilters({...filters, collectionId: 'all'})}
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-[var(--astryx-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--astryx-text-primary)]"
+            >
+              <span>Collection: {activeCollectionName}</span>
+              <X size={12} />
+            </button>
+          )}
+          {activeTagName && (
+            <button
+              type="button"
+              onClick={() => onChangeFilters({...filters, tagId: 'all'})}
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-[var(--astryx-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--astryx-text-primary)]"
+            >
+              <span>#{activeTagName}</span>
+              <X size={12} />
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Result Summary & Sort */}
       <div className="flex flex-wrap items-center justify-between gap-2">

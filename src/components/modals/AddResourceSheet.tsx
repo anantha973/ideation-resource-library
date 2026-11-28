@@ -13,7 +13,13 @@ import {
 import {useLibrary} from '../../context/LibraryContext';
 import {lookupUrlMetadata} from '../../services/metadataService';
 import type {ContentType, Resource, SourcePlatform} from '../../types/library';
-import {detectPlatformAndType, ensureHttpProtocol, isSafeHttpUrl} from '../../utils/url';
+import {
+  detectPlatformAndType,
+  ensureHttpProtocol,
+  extractFirstUrl,
+  getDisplayDomain,
+  isSafeHttpUrl,
+} from '../../utils/url';
 import {BottomSheet} from '../ui/BottomSheet';
 import {PlatformIcon} from '../ui/PlatformIcon';
 import {ResilientImage} from '../ui/ResilientImage';
@@ -97,6 +103,23 @@ export function AddResourceSheet({
     }
   };
 
+  const buildFallbackTitle = (
+    platform: SourcePlatform,
+    type: ContentType,
+    rawUrl: string,
+    creatorName: string,
+  ): string => {
+    const cleanCreator = creatorName.trim();
+    if (platform === 'instagram') {
+      return cleanCreator ? `Reel by ${cleanCreator}` : 'Saved Instagram Reel';
+    }
+    if (platform === 'youtube') {
+      return cleanCreator ? `Video by ${cleanCreator}` : 'Saved YouTube Video';
+    }
+    const domain = getDisplayDomain(rawUrl);
+    return type === 'blog' ? `Article from ${domain}` : domain;
+  };
+
   const handleFetchMetadata = async (rawOverride?: string) => {
     const target = (rawOverride ?? urlInput).trim();
     if (!target) {
@@ -112,6 +135,13 @@ export function AddResourceSheet({
     setLookupNotice(null);
     setIsFetching(true);
 
+    // Clear previous lookup results so stale metadata from an earlier link never leaks
+    setTitle('');
+    setCreator('');
+    setDescription('');
+    setDurationOrReadTime('');
+    setThumbnailUrl('');
+
     const detected = detectPlatformAndType(target);
     setSourcePlatform(detected.sourcePlatform);
     setContentType(detected.contentType);
@@ -120,22 +150,23 @@ export function AddResourceSheet({
       const result = await lookupUrlMetadata(target);
       setSourcePlatform(result.metadata.sourcePlatform);
       setContentType(result.metadata.contentType);
-      if (result.metadata.title) setTitle(result.metadata.title);
-      if (result.metadata.creator) setCreator(result.metadata.creator);
-      if (result.metadata.description) setDescription(result.metadata.description);
-      if (result.metadata.durationOrReadTime) {
-        setDurationOrReadTime(result.metadata.durationOrReadTime);
-      }
-      if (result.metadata.thumbnailUrl) setThumbnailUrl(result.metadata.thumbnailUrl);
+      setTitle(result.metadata.title || '');
+      setCreator(result.metadata.creator || '');
+      setDescription(result.metadata.description || '');
+      setDurationOrReadTime(result.metadata.durationOrReadTime || '');
+      setThumbnailUrl(result.metadata.thumbnailUrl || '');
 
       if (result.extractionStatus === 'success') {
         setLookupSucceeded(true);
         setLookupNotice('Details fetched automatically. Review or edit anything below.');
+      } else if (result.extractionStatus === 'partial' && result.metadata.title) {
+        setLookupSucceeded(true);
+        setLookupNotice('Title fetched automatically — add any missing details if you like.');
       } else {
         setLookupSucceeded(false);
         setLookupNotice(
           result.message ||
-            'Could not extract all details automatically. Fill in the title below to save.',
+            'Could not extract all details automatically. Save as-is or add a custom title below.',
         );
       }
     } finally {
@@ -144,10 +175,15 @@ export function AddResourceSheet({
   };
 
   const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
-    const pasted = e.clipboardData.getData('text').trim();
-    if (pasted && isSafeHttpUrl(pasted)) {
+    const rawClip = e.clipboardData.getData('text').trim();
+    const extracted = extractFirstUrl(rawClip) || (isSafeHttpUrl(rawClip) ? rawClip : null);
+    if (extracted && isSafeHttpUrl(extracted)) {
+      if (extracted !== rawClip) {
+        e.preventDefault();
+        setUrlInput(extracted);
+      }
       window.setTimeout(() => {
-        handleFetchMetadata(pasted);
+        handleFetchMetadata(extracted);
       }, 40);
     }
   };
@@ -192,11 +228,8 @@ export function AddResourceSheet({
       return;
     }
 
-    const finalTitle = title.trim();
-    if (!finalTitle) {
-      setErrorMsg('Please add a title so you can easily find this resource later.');
-      return;
-    }
+    const finalTitle =
+      title.trim() || buildFallbackTitle(sourcePlatform, contentType, trimmedUrl, creator);
 
     const finalTags = tagInput.trim()
       ? [...selectedTags, tagInput.trim()]
@@ -440,19 +473,23 @@ export function AddResourceSheet({
             htmlFor="resource-title"
             className="block text-xs font-semibold text-[var(--astryx-text-secondary)]"
           >
-            Title
+            Title{' '}
+            <span className="font-normal text-[var(--astryx-text-muted)]">(optional if auto-filled)</span>
           </label>
           <input
             id="resource-title"
             type="text"
-            placeholder="e.g. Designing with natural light"
+            placeholder={
+              sourcePlatform === 'instagram'
+                ? 'Optional — defaults to Saved Instagram Reel'
+                : 'e.g. Designing with natural light'
+            }
             value={title}
             onChange={(e) => {
               setTitle(e.target.value);
               setErrorMsg(null);
             }}
             className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[var(--astryx-border)] bg-[var(--astryx-bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--astryx-text-primary)] placeholder:text-[var(--astryx-text-muted)] focus:border-[var(--astryx-accent)] focus:bg-[var(--astryx-bg-surface)] focus:outline-none"
-            required
           />
         </div>
 

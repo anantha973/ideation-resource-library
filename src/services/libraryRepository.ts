@@ -3,6 +3,7 @@ import type {LibrarySnapshot, ThemeMode} from '../types/library';
 
 const STORAGE_KEY = 'personal_resource_library_v1';
 const THEME_KEY = 'personal_resource_library_theme_v1';
+const CLOUD_CACHE_PREFIX = 'personal_resource_library_cloud_v1_';
 
 /**
  * Clean persistence contract designed so LocalStorageLibraryRepository
@@ -128,3 +129,48 @@ class LocalStorageLibraryRepository implements LibraryRepository {
 }
 
 export const libraryRepository: LibraryRepository = new LocalStorageLibraryRepository();
+
+export function loadCloudCache(userId: string): LibrarySnapshot | null {
+  try {
+    const raw = window.localStorage.getItem(`${CLOUD_CACHE_PREFIX}${userId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<LibrarySnapshot>;
+    if (
+      Array.isArray(parsed.resources) &&
+      Array.isArray(parsed.collections) &&
+      Array.isArray(parsed.tags)
+    ) {
+      return {
+        resources: parsed.resources,
+        collections: parsed.collections,
+        tags: parsed.tags,
+        seeded: Boolean(parsed.seeded),
+      };
+    }
+  } catch {
+    // Ignore cache read failures
+  }
+  return null;
+}
+
+export function saveCloudCache(userId: string, snapshot: LibrarySnapshot): void {
+  try {
+    window.localStorage.setItem(`${CLOUD_CACHE_PREFIX}${userId}`, JSON.stringify(snapshot));
+  } catch {
+    // Ignore cache write failures
+  }
+}
+
+export function clearLocalPersonalItems(): void {
+  try {
+    const seeded: LibrarySnapshot = {
+      resources: createDemoResources(),
+      collections: createDemoCollections(),
+      tags: createDemoTags(),
+      seeded: true,
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+  } catch {
+    // Ignore storage write failures
+  }
+}

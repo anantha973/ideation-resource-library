@@ -32,12 +32,14 @@ interface ResourceDetailViewProps {
   resourceId: string;
   onBack: () => void;
   onOpenCollection: (collectionId: string) => void;
+  onFilterByTag?: (tagId: string) => void;
 }
 
 export function ResourceDetailView({
   resourceId,
   onBack,
   onOpenCollection,
+  onFilterByTag,
 }: ResourceDetailViewProps) {
   const {
     resources,
@@ -407,16 +409,28 @@ export function ResourceDetailView({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {resourceTags.map((tag) => (
-            <button
+            <span
               key={tag.id}
-              type="button"
-              onClick={() => removeTagFromResource(resource.id, tag.id)}
-              title={`Remove tag ${tag.name}`}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[var(--astryx-bg-subtle)] px-3.5 py-1 text-xs font-medium text-[var(--astryx-text-primary)] transition-colors hover:bg-[var(--astryx-danger-soft)] hover:text-[var(--astryx-danger)]"
+              className="inline-flex min-h-[34px] items-center overflow-hidden rounded-full bg-[var(--astryx-bg-subtle)] text-xs font-medium text-[var(--astryx-text-primary)]"
             >
-              <span>{tag.name}</span>
-              <X size={12} />
-            </button>
+              <button
+                type="button"
+                onClick={() => onFilterByTag?.(tag.id)}
+                title={`Browse all items tagged #${tag.name}`}
+                className="py-1 pr-1.5 pl-3.5 transition-colors hover:text-[var(--astryx-accent)]"
+              >
+                #{tag.name}
+              </button>
+              <button
+                type="button"
+                onClick={() => removeTagFromResource(resource.id, tag.id)}
+                aria-label={`Remove tag ${tag.name}`}
+                title={`Remove tag ${tag.name}`}
+                className="flex h-[34px] items-center pr-2.5 pl-1 text-[var(--astryx-text-secondary)] transition-colors hover:bg-[var(--astryx-danger-soft)] hover:text-[var(--astryx-danger)]"
+              >
+                <X size={12} />
+              </button>
+            </span>
           ))}
 
           {addingTag ? (

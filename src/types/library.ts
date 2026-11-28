@@ -6,6 +6,8 @@ export type ConsumptionStatus = 'unwatched' | 'unread' | 'in_progress' | 'watche
 
 export type ThemeMode = 'light' | 'dark';
 
+export type SyncStatus = 'local' | 'loading' | 'synced' | 'syncing' | 'error';
+
 export type SortOption = 'recent' | 'oldest' | 'alphabetical';
 
 export type PrimaryTab = 'library' | 'inbox' | 'collections' | 'favourites';
@@ -56,6 +58,8 @@ export interface SearchFilters {
   contentType: 'all' | ContentType;
   platform: 'all' | SourcePlatform;
   status: 'all' | 'unconsumed' | 'in_progress' | 'consumed';
+  collectionId: 'all' | string;
+  tagId: 'all' | string;
   favouritesOnly: boolean;
   sortBy: SortOption;
 }

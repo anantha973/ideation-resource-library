@@ -1,5 +1,6 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import {AuthProvider} from './context/AuthContext.tsx';
 import {LibraryProvider} from './context/LibraryContext.tsx';
 import {libraryRepository} from './services/libraryRepository.ts';
 import './index.css';
@@ -9,7 +10,9 @@ const initialTheme = libraryRepository.loadTheme();
 document.documentElement.classList.toggle('dark', initialTheme === 'dark');
 
 createRoot(document.getElementById('root')!).render(
-  <LibraryProvider>
-    <App />
-  </LibraryProvider>,
+  <AuthProvider>
+    <LibraryProvider>
+      <App />
+    </LibraryProvider>
+  </AuthProvider>,
 );

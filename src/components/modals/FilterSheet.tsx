@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {Check, Film, Globe, Heart, Play} from 'lucide-react';
+import {useLibrary} from '../../context/LibraryContext';
 import type {SearchFilters, SortOption} from '../../types/library';
 import {BottomSheet} from '../ui/BottomSheet';
 import {PlatformIcon} from '../ui/PlatformIcon';
@@ -12,6 +13,7 @@ interface FilterSheetProps {
 }
 
 export function FilterSheet({open, filters, onApply, onClose}: FilterSheetProps) {
+  const {collections, tags} = useLibrary();
   const [draft, setDraft] = useState<SearchFilters>(filters);
 
   useEffect(() => {
@@ -24,6 +26,8 @@ export function FilterSheet({open, filters, onApply, onClose}: FilterSheetProps)
       contentType: 'all',
       platform: 'all',
       status: 'all',
+      collectionId: 'all',
+      tagId: 'all',
       favouritesOnly: false,
       sortBy: 'recent',
     };
@@ -195,6 +199,80 @@ export function FilterSheet({open, filters, onApply, onClose}: FilterSheetProps)
             </span>
           </button>
         </section>
+
+        {/* Collection */}
+        {collections.length > 0 && (
+          <section>
+            <h3 className="text-sm font-semibold text-[var(--astryx-text-primary)]">Collection</h3>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setDraft((prev) => ({...prev, collectionId: 'all'}))}
+                className={`min-h-[40px] rounded-full border px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+                  draft.collectionId === 'all'
+                    ? 'border-[var(--astryx-accent)] bg-[var(--astryx-accent)] text-[var(--astryx-accent-ink)]'
+                    : 'border-[var(--astryx-border)] bg-[var(--astryx-bg-surface)] text-[var(--astryx-text-primary)] hover:bg-[var(--astryx-bg-subtle)]'
+                }`}
+              >
+                All collections
+              </button>
+              {collections.map((col) => {
+                const selected = draft.collectionId === col.id;
+                return (
+                  <button
+                    key={col.id}
+                    type="button"
+                    onClick={() => setDraft((prev) => ({...prev, collectionId: col.id}))}
+                    className={`min-h-[40px] rounded-full border px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+                      selected
+                        ? 'border-[var(--astryx-accent)] bg-[var(--astryx-accent)] text-[var(--astryx-accent-ink)]'
+                        : 'border-[var(--astryx-border)] bg-[var(--astryx-bg-surface)] text-[var(--astryx-text-primary)] hover:bg-[var(--astryx-bg-subtle)]'
+                    }`}
+                  >
+                    {col.name}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Tag */}
+        {tags.length > 0 && (
+          <section>
+            <h3 className="text-sm font-semibold text-[var(--astryx-text-primary)]">Tag</h3>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setDraft((prev) => ({...prev, tagId: 'all'}))}
+                className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                  draft.tagId === 'all'
+                    ? 'border-[var(--astryx-accent)] bg-[var(--astryx-accent)] text-[var(--astryx-accent-ink)]'
+                    : 'border-[var(--astryx-border)] bg-[var(--astryx-bg-surface)] text-[var(--astryx-text-primary)] hover:bg-[var(--astryx-bg-subtle)]'
+                }`}
+              >
+                All tags
+              </button>
+              {tags.map((tag) => {
+                const selected = draft.tagId === tag.id;
+                return (
+                  <button
+                    key={tag.id}
+                    type="button"
+                    onClick={() => setDraft((prev) => ({...prev, tagId: tag.id}))}
+                    className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                      selected
+                        ? 'border-[var(--astryx-accent)] bg-[var(--astryx-accent)] text-[var(--astryx-accent-ink)]'
+                        : 'border-[var(--astryx-border)] bg-[var(--astryx-bg-surface)] text-[var(--astryx-text-primary)] hover:bg-[var(--astryx-bg-subtle)]'
+                    }`}
+                  >
+                    #{tag.name}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Sort order */}
         <section>
