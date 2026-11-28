@@ -30,6 +30,7 @@ interface ResourceRow {
   consumption_status: ConsumptionStatus;
   is_favourite: boolean;
   personal_notes: string;
+  ai_summary: string | null;
   is_inbox: boolean;
   is_demo: boolean;
   created_at: string;
@@ -95,6 +96,7 @@ function mapRowToResource(row: ResourceRow): Resource {
     consumptionStatus: row.consumption_status,
     isFavourite: Boolean(row.is_favourite),
     personalNotes: row.personal_notes || '',
+    aiSummary: row.ai_summary || null,
     isInbox: Boolean(row.is_inbox),
     isDemo: Boolean(row.is_demo),
     createdAt: row.created_at,
@@ -122,6 +124,7 @@ function mapResourceToRow(userId: string, r: Resource): ResourceRow {
     consumption_status: r.consumptionStatus,
     is_favourite: r.isFavourite,
     personal_notes: r.personalNotes || '',
+    ai_summary: r.aiSummary || null,
     is_inbox: r.isInbox,
     is_demo: r.isDemo,
     created_at: r.createdAt,

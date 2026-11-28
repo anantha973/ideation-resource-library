@@ -50,6 +50,7 @@ create table if not exists public.resources (
   consumption_status text not null check (consumption_status in ('unwatched', 'unread', 'in_progress', 'watched', 'read')),
   is_favourite boolean not null default false,
   personal_notes text not null default '',
+  ai_summary text,
   is_inbox boolean not null default true,
   is_demo boolean not null default false,
   created_at timestamptz not null default now(),

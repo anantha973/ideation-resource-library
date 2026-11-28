@@ -32,6 +32,7 @@ export interface Resource {
   consumptionStatus: ConsumptionStatus;
   isFavourite: boolean;
   personalNotes: string;
+  aiSummary?: string | null;
   isInbox: boolean;
   isDemo: boolean;
   createdAt: string;

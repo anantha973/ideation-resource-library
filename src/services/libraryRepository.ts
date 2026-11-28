@@ -5,8 +5,8 @@ import {
 } from '../data/rohitLibrary';
 import type {LibrarySnapshot, ThemeMode} from '../types/library';
 
-const LEGACY_STORAGE_KEY = 'personal_resource_library_v1';
-const STORAGE_KEY = 'personal_resource_library_v2';
+const LEGACY_STORAGE_KEYS = ['personal_resource_library_v2', 'personal_resource_library_v1'];
+const STORAGE_KEY = 'personal_resource_library_v3';
 const THEME_KEY = 'personal_resource_library_theme_v1';
 const CLOUD_CACHE_PREFIX = 'personal_resource_library_cloud_v1_';
 
@@ -57,14 +57,15 @@ class LocalStorageLibraryRepository implements LibraryRepository {
     const baseResources = createInitialResources();
 
     try {
-      const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      if (legacyRaw) {
+      for (const legacyKey of LEGACY_STORAGE_KEYS) {
+        const legacyRaw = window.localStorage.getItem(legacyKey);
+        if (!legacyRaw) continue;
         const parsed = JSON.parse(legacyRaw) as Partial<LibrarySnapshot>;
         const legacyResources = Array.isArray(parsed.resources)
-          ? parsed.resources.filter((r) => !r.isDemo)
+          ? parsed.resources.filter((r) => !r.isDemo && !r.id.startsWith('res_rohit_'))
           : [];
         const legacyCollections = Array.isArray(parsed.collections)
-          ? parsed.collections.filter((c) => !c.isDemo)
+          ? parsed.collections.filter((c) => !c.isDemo && !c.id.startsWith('col_rohit_'))
           : [];
         const legacyTags = Array.isArray(parsed.tags) ? parsed.tags : [];
 

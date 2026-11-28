@@ -732,7 +732,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Quick-start documentation file for Material Design Web Components on GitHub\n• Located in the material-components/material-web repository (docs/quick-start.md)"
   },
   {
     "id": "res_rohit_406",
@@ -759,7 +760,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• AI Product & UX Mind-Mapping course project (sem-1 module-1)\n• Turns rough ideas into user flows, design systems, and mind maps\n• Includes starter prompts like AI Travel Guide App and Fitness Tracker"
   },
   {
     "id": "res_rohit_496",
@@ -786,7 +788,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Highlights three Claude design skills from Aastha Taneja (@heyaastha.ai).\n• Caption is a short teaser without listing skill names or links."
   },
   {
     "id": "res_rohit_500",
@@ -813,7 +816,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Create one NotebookLM notebook per topic; add PDFs, YouTube videos, and websites.\n• Chat with sources (up to 25M words) for cited answers, mind maps, podcasts, slides.\n• Toggle sources on/off and set a custom persona (e.g., marketing expert, friendly teacher).\n• Transfer best insights manually into Obsidian, then retire the NotebookLM notebook."
   },
   {
     "id": "res_rohit_512",
@@ -839,7 +843,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• NotebookLM now has more search interest than Google Gemini.\n• Upload mixed-format sources (PDFs, spreadsheets, webinar recordings) to get grounded answers.\n• Beats other AI tools when source locations are known, formats vary, and accuracy matters."
   },
   {
     "id": "res_rohit_513",
@@ -866,7 +871,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Open-source, agent-ready design system in Beta on React 19+ and StyleX\n• Offers customizable themes, components, templates, and an interactive playground\n• Built for faster UI workflows and brand-specific theming"
   },
   {
     "id": "res_rohit_536",
@@ -893,7 +899,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Showcases a plug-n-play React UI component library that avoids WebKit breakage.\n• Comment \"React\" on the reel for the GitHub repo and web editor links."
   },
   {
     "id": "res_rohit_744",
@@ -920,7 +927,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• AI Product & UX Mind-Mapping tool (v2)\n• Converts rough ideas into user flows, design systems, and product mind maps\n• Provides starter prompts like B2B SaaS Onboarding & RBAC"
   },
   {
     "id": "res_rohit_819",
@@ -947,7 +955,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Framer website for Rune, a virality engineering agency for founders\n• Promotes founder/executive branding focused on visibility, credibility, and opportunity\n• Features process, services, testimonials, FAQ, and call-booking sections"
   },
   {
     "id": "res_rohit_832",
@@ -974,7 +983,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• M.Des UX Systems Thinking course project by Rohit Sai G\n• Designs a motorcycle-mounted medical refrigerator for sub-freezing biological sample transport\n• Documents system baseline, AI process, timeline, decisions, and evidence"
   },
   {
     "id": "res_rohit_912",
@@ -1001,7 +1011,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Pragmatic UX Product Critique coursework site by Rohit Sai G\n• Covers heuristic evaluation, usability audits, user scenarios, and actionable recommendations\n• Hosts Assignment A, Assignment B (DocIndia), and course project links"
   },
   {
     "id": "res_rohit_999",
@@ -1028,7 +1039,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Heuristic evaluation of DocIndia's doctor discovery and appointment-booking patient flows\n• Identifies 10 usability findings (5 Major, 5 Workaround) across search and filters\n• Includes severity calibration, interaction videos, and a results-filter screenshot"
   },
   {
     "id": "res_rohit_1016",
@@ -1054,7 +1066,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Covers details for getting Claude Code Pro free for one year.\n• Comment \"claude\" on the reel to receive all setup details."
   },
   {
     "id": "res_rohit_1034",
@@ -1081,7 +1094,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Adds a Haiku 5.5 helper agent ($0.10/M API input tokens) via CLAUDE.md.\n• Delegates simple tasks (searches, logs, folders, renames, one-line edits) away from Opus.\n• Keeps Opus for planning, debugging, and multi-file edits to stretch plan limits.\n• Follow and comment \"LIMIT\" for the skill and CLAUDE.md note."
   },
   {
     "id": "res_rohit_1185",
@@ -1108,7 +1122,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Website for Adaptive Intellect, an Indian VAPT and offensive cybersecurity firm\n• Emphasizes manual exploit chaining, <48hr preliminary findings, and RBI/ISO 27001 mapping\n• Includes an interactive 3D exploit preview, methodology, client testimonials, and FAQ"
   },
   {
     "id": "res_rohit_1195",
@@ -1135,7 +1150,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Omni Root links Claude Code to 300+ APIs, offering 1.6B free tokens monthly.\n• Superpowers turns Claude into a dev team that brainstorms, plans, tests, and reviews code.\n• Caveman strips filler words so Claude outputs the same code using fewer tokens.\n• Claude Code Setup recommends hooks, skills, sub-agents, MCPs; Claude Security scans and fixes vulnerabilities."
   },
   {
     "id": "res_rohit_1196",
@@ -1162,7 +1178,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Everything Claude Code (ECC) open-sources hackathon winner Afan Mustafa's free Claude Code setup.\n• Includes 64 specialized agents, 262 skills, 84 slash commands, and trigger-based hooks.\n• Pre-configured MCPs for GitHub, Supabase, Vercel, and Railway; cross-platform one-plugin install.\n• Reads Git history to spot coding patterns and automatically build reusable skills."
   },
   {
     "id": "res_rohit_1197",
@@ -1188,7 +1205,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Shares a Claude skill for cloning and improving any web or mobile app.\n• Rebuilds apps and fixes existing issues to avoid paying for overpriced subscriptions.\n• Comment \"clone\" on the reel to receive the skill link."
   },
   {
     "id": "res_rohit_1198",
@@ -1215,7 +1233,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Context.dev: pulls website content, brand assets, and competitor research automatically.\n• Pen.dev: turns ideas into website designs, app screens, and visual workflows.\n• PostHog: identifies where you lose customers on your site.\n• Comment \"CONNECT\" on the reel for the prompt to set up all three."
   },
   {
     "id": "res_rohit_1199",
@@ -1242,7 +1261,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Design & UI/UX category page on AgenticSkills indexing 27 agent skills\n• Curates skills for UI design systems, accessibility, and frontend craft\n• Highlights ranked skills like Frontend Design, Taste Skill, and Impeccable"
   },
   {
     "id": "res_rohit_1200",
@@ -1269,7 +1289,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Shares Claude skills aimed at product builders and founders.\n• Comment \"founder\" on the reel to receive the link via DM."
   },
   {
     "id": "res_rohit_1201",
@@ -1296,7 +1317,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Web application titled StallSetu hosted at stallsetu.vercel.app\n• Only the app name appears in the extracted page text"
   },
   {
     "id": "res_rohit_1204",
@@ -1323,7 +1345,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Ponytail: minimizes code output (~54% less code in author's test; check model costs).\n• OmniRoute: free gateway routing Claude Code across ~150 free-tier AI providers automatically.\n• Graphify: maps your codebase into a knowledge graph to avoid re-reading files.\n• Agent Skills (Addy Osmani): 25 lifecycle skills; comment \"VIBE\" for all four plugins."
   },
   {
     "id": "res_rohit_1205",
@@ -1350,7 +1373,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Short meme/AI reel about making a promotional video for a SaaS product.\n• Caption gives no specific tools, workflow steps, or links."
   },
   {
     "id": "res_rohit_1206",
@@ -1377,7 +1401,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Graphify scans large codebases once to build a local persistent knowledge graph.\n• Maps classes, functions, imports, call relationships, and decisions locally with zero cloud upload.\n• Claude Code, Cursor, Codex, and Gemini CLI query the graph instead of rereading files.\n• Cuts token usage up to 49x alone, or 71.5x when combined with Obsidian."
   },
   {
     "id": "res_rohit_1225",
@@ -1404,7 +1429,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Free open-source tool; run /graphify once to build a codebase knowledge graph.\n• Maps code, docs, PDFs, and images, reportedly cutting query tokens by 70x.\n• Works in Claude Code, Cursor, Codex, Gemini CLI, and other tools.\n• Follow and comment \"REPO\" (or \"REPORT\") for the GitHub link."
   },
   {
     "id": "res_rohit_1226",
@@ -1431,7 +1457,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Introduces Riffle (@riffledotstudio), a collaborative web-based music studio.\n• Designed for making music online with your people."
   },
   {
     "id": "res_rohit_1228",
@@ -1458,7 +1485,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Reverse API Engineer is a free, open-source tool plugging into Claude Code.\n• Give a target URL (even LinkedIn, Instagram, Reddit) and specify desired data.\n• AI agent inspects behind-the-scenes network requests and builds a clean API client.\n• Uses the site's internal API directly, so UI redesigns won't break it."
   },
   {
     "id": "res_rohit_1229",
@@ -1485,7 +1513,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Google launched Gemini 4 Argon for complex coding, finance, legal, cybersecurity, and science.\n• Ranks #1 on VALS Index and scores 87% on Embodied Reasoning Benchmark.\n• Refactored 6M lines of Chrome legacy code and drove Blender for 3D scenes.\n• Available via Gemini API in Google AI Studio, Antigravity, Gemini app, and Search."
   },
   {
     "id": "res_rohit_1255",
@@ -1512,7 +1541,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Showcases a receipt UI animation built with Flutter.\n• Visual demo only; no code repo, steps, or links in caption."
   },
   {
     "id": "res_rohit_1257",
@@ -1539,7 +1569,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Addy Osmani's Agent Skills Repo turns a software engineering playbook into 24 free skills.\n• Covers planning, front-end, APIs, testing, debugging, security, performance, code reviews, and shipping.\n• Teaches coding agents systematic steps: measure bottlenecks, fix root causes, then re-test."
   },
   {
     "id": "res_rohit_1317",
@@ -1566,7 +1597,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Study Reader web app for browsing OVGU course notes via sidebar\n• Renders KaTeX math, syntax-highlights code, and auto-refreshes on file changes"
   },
   {
     "id": "res_rohit_1318",
@@ -1592,7 +1624,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Teaser post sharing an AI workflow resource by Vishnu Vijayan (@v.i.s.h.ai).\n• Comment \"🙌🏻\" on the reel to receive the link."
   },
   {
     "id": "res_rohit_1319",
@@ -1619,7 +1652,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Threads post sharing an Animated Isometric Illustrations AI Skill\n• Extracted text contains only the Threads page wrapper"
   },
   {
     "id": "res_rohit_1350",
@@ -1646,7 +1680,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• GitHub repository for on-premise ICU clinical Q&A using GraphRAG over PrimeKG\n• Pairs FAISS vector search over NIH/AHA guidelines with Gemma 4 / MedGemma"
   },
   {
     "id": "res_rohit_1355",
@@ -1673,7 +1708,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• UnderConsideration's editorial publication reviewing corporate and brand identity work\n• Filters identity critiques by industry, tag, editorial category, and before-after type\n• Useful for following brand redesign reviews and industry identity trends"
   },
   {
     "id": "res_rohit_1360",
@@ -1699,7 +1735,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Great logos balance two opposing traits: simplicity and uniqueness.\n• Without simplicity, logos become illegible in browser tabs, app icons, and profile pictures.\n• Without uniqueness, logos feel generic and aren't ownable by the brand."
   },
   {
     "id": "res_rohit_1361",
@@ -1726,7 +1763,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Figma design file titled S&D / Process 2025\n• Extracted text only shows Figma without canvas contents"
   },
   {
     "id": "res_rohit_1363",
@@ -1752,7 +1790,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Compares generic AI output (\"AI slop\") against senior designer craft.\n• Caption gives no detailed breakdown, tools, or external links."
   },
   {
     "id": "res_rohit_1364",
@@ -1778,7 +1817,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Highlights Kitchen, a free UI library by design engineer JP (dqnamo).\n• Features a spinning cassette player, scrambling text, hold-to-delete button, and receipt checkout.\n• Copy code directly from each page or pass to Claude; comment \"KITS\" for link."
   },
   {
     "id": "res_rohit_1381",
@@ -1805,7 +1845,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Free open-source Claude skill by Elaya (elayadesigns) with 13,000+ GitHub saves.\n• Asks audience, desired action, and buying objections before writing the landing page.\n• Uses concrete value props, avoids fake reviews/prices, and bans cliché AI fonts/gradients.\n• Comment \"DESIGN\" on the reel to receive the skill."
   },
   {
     "id": "res_rohit_1382",
@@ -1832,7 +1873,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Generate free box dielines on diecutmaker.com, Pacdora, or templatemaker.nl with 3D preview.\n• Download PDF, keep 3 mm bleed, and keep text off fold lines.\n• Drop into mockups (Nano Banana used here), then print at 100% and fold to test."
   },
   {
     "id": "res_rohit_1383",
@@ -1858,7 +1900,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Stageshow is a free skill created by X head of design Benji Taylor.\n• Installs in one command to upgrade generic AI UIs into polished visuals.\n• Helps AI coding agents generate smoother animations, bento grids, and mockups."
   },
   {
     "id": "res_rohit_1385",
@@ -1884,7 +1927,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Breaks down Allan Peters' logo design process for @epilogg.\n• Emphasizes tying a logo to a story so the brand becomes memorable.\n• Points to his book Logos That Last for deeper details."
   },
   {
     "id": "res_rohit_1416",
@@ -1911,7 +1955,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Keep marketing on the root domain and put the app on app.yourdomain.com.\n• Split app transactional emails and marketing emails onto two separate subdomains.\n• Publish sitemap.xml and submit it in Google Search Console; comment \"DOMAIN\" for guide."
   },
   {
     "id": "res_rohit_1431",
@@ -1938,7 +1983,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• German vocabulary learning studio (Wortschatz B1 Studio) with structured flashcard decks\n• Tracks progress, retention, streaks, 7-day activity, and grammar distributions\n• Supports audio playback, spaced-repetition rating buttons, and A1–B2 level filtering"
   },
   {
     "id": "res_rohit_1437",
@@ -1965,7 +2011,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Episode 7 of turning viral video clips into mini web games.\n• Caption includes no tools, prompts, or links."
   },
   {
     "id": "res_rohit_1440",
@@ -1992,7 +2039,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Generates up to 100 AI variations per feature using Claude Design and Paper.\n• Discards 1,000+ designs weekly instead of settling for generic one-shot layouts.\n• Pushes past obvious options to find unique directions, then refines interactions."
   },
   {
     "id": "res_rohit_1441",
@@ -2019,7 +2067,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Part 2 of launching money app Nessie: sets up a feedback board first.\n• Uses UserJot (linked in app settings) so users can submit and vote on features.\n• Automatically emails voters when requested items are marked planned or done."
   },
   {
     "id": "res_rohit_1445",
@@ -2045,7 +2094,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Walks through Shovel Studio's brand, web design, and dev process for AI use cases.\n• Contrasts genuinely useful AI workflows against industry overhype.\n• Points to deeper write-ups on the studio's gravel email list via bio."
   },
   {
     "id": "res_rohit_1446",
@@ -2071,7 +2121,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Day 4 of building the Tiles wealth mobile app with AI tools and skills.\n• Comment \"App\" on the reel to receive his AI mobile app guides."
   },
   {
     "id": "res_rohit_1448",
@@ -2097,7 +2148,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Kimi enables running complex AI models locally despite criticism.\n• Local deployment showcases engineering efficiency and gives users greater privacy and control.\n• Reflects a broader trend toward decentralized, accessible AI outside centralized infrastructure."
   },
   {
     "id": "res_rohit_1488",
@@ -2123,7 +2175,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Demonstrates Claude Code building a fully functional website from a single prompt.\n• Caption includes no prompt text, tech stack, or links."
   },
   {
     "id": "res_rohit_1489",
@@ -2150,7 +2203,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Showcases the Benji SaaS design and its codebase repository.\n• Comment \"Benji\" on the reel for the repo and link."
   },
   {
     "id": "res_rohit_1490",
@@ -2177,7 +2231,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Defines 20 motion and UX laws for UI design engineering.\n• Covers Disney animation principles (anticipation, arcs, follow-through) and keeping UI under 300ms.\n• Covers Fitts's, Hick's, Miller's, Doherty (<400ms), Postel's, Jakob's, and frequency-of-use.\n• Credits userinterface.wiki, Disney, Jon Yablonski's Laws of UX, and Emil Kowalski."
   },
   {
     "id": "res_rohit_1491",
@@ -2203,7 +2258,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Reflects on design systems evolving from 2013 Atomic Design to today.\n• Notes he still builds them for software and video, though nobody reads docs anymore."
   },
   {
     "id": "res_rohit_1492",
@@ -2229,7 +2285,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Reward early, punish late: show live progress immediately, delay errors until typing finishes.\n• Use inline common-password checks, chunked suggestions, and closure shapes over labels.\n• Apply monospace dot-to-letter continuity and redundancy gain pairing sounds with visuals.\n• Add purposeful materiality (privacy glass) and anthropomorphism (character looking away on reveal)."
   },
   {
     "id": "res_rohit_1516",
@@ -2256,7 +2313,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Introduces /reanimate, a free open-source Claude Code skill to copy web animations.\n• Captures and measures motion frame by frame instead of guessing from screenshots.\n• Follow and comment \"CLONE\" on the reel for the tool link."
   },
   {
     "id": "res_rohit_1517",
@@ -2283,7 +2341,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Fixes generic AI dashboard slop (purple gradients, glowing cards) with Fable 5.2.\n• Applies a real type scale, one card style, and grouped top-action hierarchy.\n• Finishes with a rewarding hover CTA, frosted glass over wallpaper, and ⌘K palette."
   },
   {
     "id": "res_rohit_1519",
@@ -2309,7 +2368,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Warns wrapped websites risk Guideline 4.2 rejection and Expo apps need native feel.\n• Test 6 gestures on a real phone: swipe back, input, tab, sheet, scroll, press.\n• Give Claude native stack, tabs, and sheet rules; comment \"NATIVE\" for the doc."
   },
   {
     "id": "res_rohit_1520",
@@ -2335,7 +2395,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• AI-generated thumbnails and books look like \"slop\" without uniform layout and typography.\n• Built a dedicated design system for the image model to standardize live-stream thumbnails.\n• Specifies fixed layout, typeface, kerning, line height, and positioning for consistent outputs."
   },
   {
     "id": "res_rohit_1523",
@@ -2362,7 +2423,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Web app titled DoseTrack hosted at medtracker-zeta.vercel.app\n• Only the title DoseTrack appears in the extracted text"
   },
   {
     "id": "res_rohit_1531",
@@ -2389,7 +2451,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• shadcn.io directory offering free DESIGN.md files for real brand design systems\n• Indexes UI components, blocks, charts, icons, and templates across multiple frameworks\n• Features brand references including Stripe, Linear, Vercel, Notion, and Figma"
   },
   {
     "id": "res_rohit_1536",
@@ -2416,7 +2479,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Web platform titled CARBON — Bhopal Civic Environmental Intelligence Platform\n• No additional page body text was extracted beyond the title"
   },
   {
     "id": "res_rohit_1542",
@@ -2443,7 +2507,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Craft Anything is an open-source tool (github.com/storytold/craft-anything) analyzing websites, apps, and games.\n• Studies a URL's layout, colors, typography, and buttons, then uses Claude to recreate it.\n• Compares builds across screen sizes to spot missing elements and iteratively refine code.\n• Includes 320 inspection tools for desktop apps and game mechanics across Win/Mac/Linux."
   },
   {
     "id": "res_rohit_1543",
@@ -2470,7 +2535,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Switching UI component libraries fixes generic Claude designs across apps and modes.\n• Compares 5 free libraries: Coss UI (cal.com), AlignUI, DaisyUI, HeroUI, and Ant Design.\n• Coss UI offers clean UX; AlignUI suits colorful Figma flows; HeroUI looks softer.\n• DaisyUI and Ant Design are fully open-source, with Ant suited for enterprise apps."
   },
   {
     "id": "res_rohit_1544",
@@ -2497,7 +2563,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Raw Claude SaaS outputs often show telltale cream backgrounds, emojis, and messy spacing.\n• Connect Mobbin's MCP server so Claude references 600,000+ real mobile and web app screens.\n• Define custom themes, fonts, icons, logos, and UI component libraries for consistent branding.\n• Build designs inside Claude Design canvas, then convert into dark-mode and mobile apps."
   },
   {
     "id": "res_rohit_1545",
@@ -2524,7 +2591,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Stop AI from building components from scratch; use libraries to supply real UX polish.\n• Foundations (shadcn/ui, Base UI, Radix) handle accessibility; customize radius, colors, and fonts.\n• Specialists fix skipped details: Sonner (toasts), Vaul (drawers), cmdk (command menus), NumberFlow.\n• Styled libraries (Beautiful UI, RareUI, Magic UI, Aceternity, 21st.dev) + pick-ui-library skill."
   },
   {
     "id": "res_rohit_1547",
@@ -2551,7 +2619,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Grim Prompter (github.com/jmanico/grim-prompter) is a free security scanner for AI-written apps.\n• Audits code using 29 real security-team methods across 36 application types.\n• Never modifies code; reads files like a hacker and flags exact vulnerable lines."
   },
   {
     "id": "res_rohit_1548",
@@ -2578,7 +2647,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Avoid building products nobody pays for by validating real Stripe revenue on TrustMRR.\n• Run the TrustMRR prompt in Claude to scan profitable businesses and market opportunities.\n• Read competitors' negative reviews to list missing features, then build an improved version."
   },
   {
     "id": "res_rohit_1558",
@@ -2605,7 +2675,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Reverse-engineered Granola's brand identity and rebuilt it in ~2 hours.\n• Full breakdown, prompts, and skill file are hosted on his site.\n• Comment \"GUIDE\" on the reel to receive everything."
   },
   {
     "id": "res_rohit_1568",
@@ -2632,7 +2703,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• GitHub repository (morluto/rea) for reverse engineering with AI agents\n• Covers analysis from application behavior down to native binaries"
   },
   {
     "id": "res_rohit_1569",
@@ -2659,7 +2731,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Stage Show (Benji Taylor) upgrades generic AI sections into polished bento grids and animations.\n• Install skills via terminal into Claude Code and prompt with UI screenshots for iterations.\n• Emil Kowalski's Animate and Apple Design skills refine micro-interactions, easing, and on-load motion.\n• Description also links Impeccable and Unslop to further polish AI typography and UI."
   },
   {
     "id": "res_rohit_1571",
@@ -2686,7 +2759,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Showcases animations built with two Claude skills from Apple's 123-page guidelines and WWDC talks.\n• Comment \"APPLE\" on the reel to receive both Claude skills."
   },
   {
     "id": "res_rohit_1573",
@@ -2713,7 +2787,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Motion Primitives (copyable animated components) and Watermelon UI (free landing page layouts).\n• Coconut UI (cards and buttons for Claude) and Backlit UI (interactive charts).\n• anime.js (library to animate anything on a page); all links are in bio."
   },
   {
     "id": "res_rohit_1574",
@@ -2739,7 +2814,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Highlights an alternative app for Apple Continuity / multi-screen features without Apple Duo.\n• Caption is a short teaser and does not name the app or share links."
   },
   {
     "id": "res_rohit_1575",
@@ -2766,7 +2842,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• HeroUI v3 release docs for its React and React Native rewrite\n• Provides 75+ web and 37 native components using Tailwind v4 and React Aria\n• Adds AI-agent tooling including LLMs.txt, MCP Server, Agent Skills, and DESIGN.md"
   },
   {
     "id": "res_rohit_1577",
@@ -2793,7 +2870,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Web app titled Achsoo — German Vocabulary & Grammar SRS\n• No additional page body text was extracted beyond the title"
   },
   {
     "id": "res_rohit_1584",
@@ -2819,7 +2897,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Switch grey backgrounds to white so whitespace separates blocks, keeping one light card.\n• Remove nested boxes, drop title dividers, and align row lines to text.\n• Remove carousel dots when the next card peeks out as a swipe cue."
   },
   {
     "id": "res_rohit_1585",
@@ -2846,7 +2925,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Copy-paste Claude prompt auditing 20 production UI polish details.\n• UX speed: skeleton loaders, optimistic updates, SWR, cmd+K, shortcut hints, undo toasts.\n• Motion & mobile: view transitions, interruptible animations, predictive back, swipe-to-dismiss, safe areas, big tap targets.\n• Precision: OTP autofill, tabular numbers, balanced headlines, continuous corners, idempotency keys, safe-triangle submenus."
   },
   {
     "id": "res_rohit_1586",
@@ -2872,7 +2952,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Episode 2 showing the process behind building Handset with Google Flow (@googleflow).\n• Paid partnership (#GooglePartner) with a link in bio to try the tool."
   },
   {
     "id": "res_rohit_1612",
@@ -2899,7 +2980,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Web app titled Tantrik vs Daanav: Demon Slayer\n• No additional page body text was extracted beyond the title"
   },
   {
     "id": "res_rohit_1619",
@@ -2926,7 +3008,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Free open-source, commercially licensed UI/font and animation resource credited to Josh Puckett.\n• Supports web via npm and mobile via zip or GitHub release.\n• Comment \"Source\" on the reel for the website, GitHub repo, and creator links."
   },
   {
     "id": "res_rohit_1626",
@@ -2953,7 +3036,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Spark: renders 3D scans in-browser that reveal or dissolve into dust on scroll.\n• Canvas UI: HTML shaders (glass shatter, flames), ASCII, and dithered 3D objects.\n• Pretext (Cheng Lou): wraps text dynamically around static or moving shapes.\n• Pokémon Cards CSS (holographic tilt cards) and ShaderGradient (grainy moving hero gradients)."
   },
   {
     "id": "res_rohit_1632",
@@ -2980,7 +3064,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Web app titled Shazam Personalised Clone\n• No additional page body text was extracted beyond the title"
   },
   {
     "id": "res_rohit_1638",
@@ -3006,7 +3091,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Phone Use lets Claude Code mirror and control your real iPhone.\n• Claude taps, swipes, types, signs up with test accounts, and logs bugs.\n• Comment \"PHONE\" on the reel to receive the link."
   },
   {
     "id": "res_rohit_1639",
@@ -3033,7 +3119,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Glisse by Kelvin Zhang rebuilds Apple's Liquid Glass as free MIT-licensed React components.\n• Uses SVG filters and CSS (no WebGL) for light-bending glass and lens-lifting controls.\n• Covers tab bars, buttons, menus, and search via npm; comment \"LIQUID\" for starter kit."
   },
   {
     "id": "res_rohit_1640",
@@ -3060,7 +3147,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Andrej Karpathy Skills (220,000+ GitHub stars) puts coding-agent best practices in one file.\n• Four rules: think/clarify first, keep it simple, make surgical edits, verify against goals.\n• Works as a Claude Code plugin, project file, or Cursor version.\n• Follow and comment \"KARPATHY\" for the repo and setup guide."
   },
   {
     "id": "res_rohit_1641",
@@ -3086,7 +3174,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Matt Pocock's engineering skills and Apple design skills for clean, structured builds.\n• Humanizer (using Wikipedia's AI-writing guide) to remove generic ChatGPT tone.\n• Lemo-Opuscar (66 film styles for code videos) and Corey Haines' 53 marketing skills.\n• Comment \"FIVE\" on the reel for all five links and an install guide."
   },
   {
     "id": "res_rohit_1642",
@@ -3112,7 +3201,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Recommends 7 UI libraries: Bencho, Transitions.dev, BoardUI, HorizonX, ObsidianUI, Aceternity UI, Meta's Astryx.\n• Advises choosing one consistent foundation rather than mixing seven different styles.\n• Comment \"LIBRARIES\" on the reel to receive all 7 links."
   },
   {
     "id": "res_rohit_1643",
@@ -3139,7 +3229,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Puts the entire ReUI component registry inside your coding agent via MCP.\n• Gives agents 19 tools and 4 slash commands to find, read, and install React blocks.\n• Direct link included in caption (reui.io/mcp)."
   },
   {
     "id": "res_rohit_1644",
@@ -3166,7 +3257,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Open-source library of 1,500 animated icons from Lucide and Huge sets\n• Works with React, Vue, Angular, and plain JS via npm or shadcn\n• Allows live tuning of icon size, color, and animation duration"
   },
   {
     "id": "res_rohit_1645",
@@ -3193,7 +3285,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Animate UI v2.4 docs for animated icons, primitives, and UI components\n• Covers animated buttons, texts, numbers, backgrounds, and motion effects for React/Vue\n• Integrates with developer workflows via CLI, Skills, and MCP"
   },
   {
     "id": "res_rohit_1650",
@@ -3219,7 +3312,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Condenses 1,800 hours of AI app building (Lovable, Claude Code) into 30 rules.\n• Covers setup rules, credit-saving money rules (9–13), and 5-minute security checks (19–22).\n• Specific rules are shown in the reel rather than written in the caption."
   },
   {
     "id": "res_rohit_1651",
@@ -3246,7 +3340,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Built-in Claude Code link reading only passes a skimmed summary, missing details.\n• Add Firecrawl in one line (free start, no API key) to read full clean text.\n• Supports reading entire websites too; comment \"SCRAPE\" for the setup page link."
   },
   {
     "id": "res_rohit_1652",
@@ -3272,7 +3367,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Agent Skills (24 lifecycle skills) and Context7 (up-to-date docs for libraries and tools).\n• Graphify (codebase knowledge graph) and 21st MCP (10,000+ UI components in one command).\n• Strix (attacks app like a hacker to fix vulnerabilities); comment \"CLAUDE\" for all 5."
   },
   {
     "id": "res_rohit_1653",
@@ -3299,7 +3395,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Arlan Marat's free make-logo skill gathers brand info, favorite logos, and Are.na references.\n• Measures proportions and generates a PDF logo book with six directions and mockups.\n• Packages chosen direction as SVGs, PNGs, and favicon; comment \"LOGO\" for skill link."
   },
   {
     "id": "res_rohit_1655",
@@ -3325,7 +3422,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Google's Gemini 4 lineup uses elements: Hydrogen (small), Neon (Opus-tier), Carbon (largest).\n• Gemini 4 Neon beats Claude Opus 5.5 on 16/19 Google benchmarks and long-context tasks.\n• Priced ~25% cheaper than Opus 5.5 ($3.15 vs $4.20) with faster Artificial Analysis runs.\n• Won 2/5 blind tests (2 ties, 1 loss), proving cheaper/faster in 4/5 builds."
   },
   {
     "id": "res_rohit_1657",
@@ -3351,7 +3449,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Tested Gemini 4 Neon in Antigravity on extra-high thinking across complex non-one-shot coding tasks.\n• Built a pure-code SDF 3D dragon and single-file animated SVG peacock using self-critique loops.\n• Turned a 1959 Marcel Breuer floor plan into a walkable 3D house tour.\n• Ran a 7-agent Swarm for a voxel diorama and deployed a Cloud Run agent."
   },
   {
     "id": "res_rohit_1681",
@@ -3378,7 +3477,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Channel dedicated to breaking down real-world app user interfaces (\"App UI Breakdowns\").\n• Channel entry only; no video description or transcript provided in source."
   },
   {
     "id": "res_rohit_1683",
@@ -3405,7 +3505,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Open-source collection of UI microinteractions with live demos and timing notes\n• Offers copyable HTML, CSS, JS, Tailwind code, and shadcn React installs\n• Includes an npx coding-agent skill and categorized interaction studies"
   },
   {
     "id": "res_rohit_1684",
@@ -3432,7 +3533,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Free custom avatar builder hosted at oneworks.cloud/avatar.\n• Exports finished avatars as SVG, PNG, or animated GIF."
   },
   {
     "id": "res_rohit_1700",
@@ -3459,7 +3561,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• UI library (21st.dev) offering 12,000+ React components, templates, themes, and shaders\n• Lets builders search UI designs and copy prompts for AI agents\n• Useful for shipping polished frontend interfaces with coding agents"
   },
   {
     "id": "res_rohit_1704",
@@ -3485,7 +3588,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Claude Desktop beta now lets users one-click install any artifact as a desktop app.\n• Apps run in standalone windows on Mac/Windows, integrate connectors, notifications, and menu bar.\n• Requires zero packaging, code signing, or API keys; usage counts against plan limits."
   },
   {
     "id": "res_rohit_1725",
@@ -3512,7 +3616,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Site titled Aarav Sen — UX & Product Designer\n• No additional page body text was extracted beyond the title"
   },
   {
     "id": "res_rohit_1729",
@@ -3539,7 +3644,8 @@ const INITIAL_RESOURCES_DATA: Resource[] = [
     "isInbox": false,
     "isDemo": false,
     "createdAt": "2026-11-28T12:01:08.754Z",
-    "updatedAt": "2026-11-28T12:01:08.754Z"
+    "updatedAt": "2026-11-28T12:01:08.754Z",
+    "aiSummary": "• Web app titled 中文卡片 ♡ — Chinesisch Lernen\n• No additional page body text was extracted beyond the title"
   }
 ];
 

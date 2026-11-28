@@ -86,9 +86,18 @@ export function SearchView({
       const creatorMatch = (item.creator || '').toLowerCase().includes(q);
       const domainMatch = getDisplayDomain(item.originalUrl).toLowerCase().includes(q);
       const notesMatch = item.personalNotes.toLowerCase().includes(q);
+      const aiSummaryMatch = (item.aiSummary || '').toLowerCase().includes(q);
       const tagMatch = item.tagIds.some((id) => (tagMap.get(id) || '').includes(q));
 
-      return titleMatch || descMatch || creatorMatch || domainMatch || notesMatch || tagMatch;
+      return (
+        titleMatch ||
+        descMatch ||
+        creatorMatch ||
+        domainMatch ||
+        notesMatch ||
+        aiSummaryMatch ||
+        tagMatch
+      );
     });
 
     return [...filtered].sort((a, b) => {

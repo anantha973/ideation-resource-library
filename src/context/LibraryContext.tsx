@@ -41,6 +41,7 @@ export interface NewResourceInput {
   collectionId?: string | null;
   tagNames?: string[];
   personalNotes?: string;
+  aiSummary?: string | null;
   isFavourite?: boolean;
 }
 
@@ -191,6 +192,7 @@ interface LibraryContextValue {
         | 'consumptionStatus'
         | 'isFavourite'
         | 'personalNotes'
+        | 'aiSummary'
         | 'isInbox'
       >
     >,
@@ -573,6 +575,7 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
         consumptionStatus: getDefaultStatus(input.contentType),
         isFavourite: Boolean(input.isFavourite),
         personalNotes: input.personalNotes?.trim() || '',
+        aiSummary: input.aiSummary?.trim() || null,
         isInbox: !assignedCollectionId,
         isDemo: false,
         createdAt: now,
@@ -619,6 +622,7 @@ export function LibraryProvider({children}: {children: React.ReactNode}) {
           | 'consumptionStatus'
           | 'isFavourite'
           | 'personalNotes'
+          | 'aiSummary'
           | 'isInbox'
         >
       >,

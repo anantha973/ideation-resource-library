@@ -10,6 +10,7 @@ import {
   Play,
   Plus,
   Share2,
+  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
@@ -60,8 +61,10 @@ export function ResourceDetailView({
     [resources, resourceId],
   );
 
-  const [activeTab, setActiveTab] = useState<'about' | 'notes'>('about');
+  const [activeTab, setActiveTab] = useState<'about' | 'ai_summary' | 'notes'>('about');
   const [noteDraft, setNoteDraft] = useState(resource?.personalNotes || '');
+  const [aiSummaryDraft, setAiSummaryDraft] = useState(resource?.aiSummary || '');
+  const [editingAiSummary, setEditingAiSummary] = useState(false);
   const [addingTag, setAddingTag] = useState(false);
   const [newTagInput, setNewTagInput] = useState('');
   const [editOpen, setEditOpen] = useState(false);
@@ -72,6 +75,7 @@ export function ResourceDetailView({
   const [editCreator, setEditCreator] = useState('');
   const [editUrl, setEditUrl] = useState('');
   const [editDescription, setEditDescription] = useState('');
+  const [editAiSummary, setEditAiSummary] = useState('');
   const [editDuration, setEditDuration] = useState('');
   const [editThumb, setEditThumb] = useState('');
   const [editType, setEditType] = useState<ContentType>('blog');
@@ -79,7 +83,9 @@ export function ResourceDetailView({
 
   useEffect(() => {
     setNoteDraft(resource?.personalNotes || '');
-  }, [resource?.id, resource?.personalNotes]);
+    setAiSummaryDraft(resource?.aiSummary || '');
+    setEditingAiSummary(false);
+  }, [resource?.id, resource?.personalNotes, resource?.aiSummary]);
 
   if (!resource) {
     return (
@@ -111,6 +117,7 @@ export function ResourceDetailView({
     setEditCreator(resource.creator || '');
     setEditUrl(resource.originalUrl);
     setEditDescription(resource.description || '');
+    setEditAiSummary(resource.aiSummary || '');
     setEditDuration(resource.durationOrReadTime || '');
     setEditThumb(resource.thumbnailUrl || '');
     setEditType(resource.contentType);
@@ -126,6 +133,7 @@ export function ResourceDetailView({
       creator: editCreator.trim() || null,
       originalUrl: ensureHttpProtocol(editUrl),
       description: editDescription.trim() || null,
+      aiSummary: editAiSummary.trim() || null,
       durationOrReadTime: editDuration.trim() || null,
       thumbnailUrl: editThumb.trim() || null,
       contentType: editType,
@@ -139,6 +147,22 @@ export function ResourceDetailView({
     updateResource(resource.id, {personalNotes: noteDraft});
     showToast('Notes saved', 'success');
   };
+
+  const handleSaveAiSummary = () => {
+    updateResource(resource.id, {aiSummary: aiSummaryDraft.trim() || null});
+    setEditingAiSummary(false);
+    showToast('AI summary saved', 'success');
+  };
+
+  const aiSummaryLines = useMemo(() => {
+    const raw = resource.aiSummary?.trim();
+    if (!raw) return [];
+    return raw
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => l.replace(/^[•\-*]\s*/, ''));
+  }, [resource.aiSummary]);
 
   const handleCopyLink = async () => {
     try {
@@ -467,7 +491,7 @@ export function ResourceDetailView({
         </div>
       </section>
 
-      {/* About & Personal Notes Tabs — matches Mockup 3 Video Detail */}
+      {/* About, AI Summary & Personal Notes Tabs */}
       <section className="space-y-4">
         <div
           role="tablist"
@@ -487,6 +511,31 @@ export function ResourceDetailView({
           >
             About
             {activeTab === 'about' && (
+              <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--astryx-accent)]" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'ai_summary'}
+            onClick={() => setActiveTab('ai_summary')}
+            className={`relative flex items-center gap-1.5 pb-3 text-sm font-semibold transition-colors ${
+              activeTab === 'ai_summary'
+                ? 'text-[var(--astryx-text-primary)]'
+                : 'text-[var(--astryx-text-secondary)] hover:text-[var(--astryx-text-primary)]'
+            }`}
+          >
+            <Sparkles
+              size={14}
+              className={
+                aiSummaryLines.length > 0
+                  ? 'text-[var(--astryx-accent)]'
+                  : 'text-[var(--astryx-text-muted)]'
+              }
+            />
+            <span>AI Summary</span>
+            {activeTab === 'ai_summary' && (
               <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--astryx-accent)]" />
             )}
           </button>
@@ -518,6 +567,24 @@ export function ResourceDetailView({
               {resource.description ||
                 'No description saved for this item yet. Use Edit to add a summary.'}
             </p>
+
+            {aiSummaryLines.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('ai_summary')}
+                className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-2xl border border-[var(--astryx-accent)]/25 bg-[var(--astryx-accent-soft)]/55 px-4 py-3 text-left transition-colors hover:bg-[var(--astryx-accent-soft)]"
+              >
+                <span className="flex min-w-0 items-center gap-2.5 text-sm">
+                  <Sparkles size={16} className="shrink-0 text-[var(--astryx-accent)]" />
+                  <span className="truncate font-medium text-[var(--astryx-text-primary)]">
+                    {aiSummaryLines[0]}
+                  </span>
+                </span>
+                <span className="shrink-0 text-xs font-semibold text-[var(--astryx-accent)]">
+                  Read takeaways
+                </span>
+              </button>
+            )}
 
             <dl className="grid grid-cols-1 gap-3 rounded-2xl bg-[var(--astryx-bg-subtle)]/70 p-4 text-xs sm:grid-cols-2">
               <div>
@@ -559,6 +626,90 @@ export function ResourceDetailView({
               </span>
             </button>
           </div>
+        ) : activeTab === 'ai_summary' ? (
+          <div className="space-y-3">
+            {editingAiSummary ? (
+              <div className="space-y-3">
+                <label htmlFor="ai-summary-editor" className="sr-only">
+                  AI summary bullet points
+                </label>
+                <textarea
+                  id="ai-summary-editor"
+                  rows={6}
+                  placeholder="One short takeaway per line..."
+                  value={aiSummaryDraft}
+                  onChange={(e) => setAiSummaryDraft(e.target.value)}
+                  className="w-full rounded-2xl border border-[var(--astryx-border)] bg-[var(--astryx-bg-surface)] p-4 text-[15px] leading-relaxed text-[var(--astryx-text-primary)] placeholder:text-[var(--astryx-text-muted)] focus:border-[var(--astryx-accent)] focus:outline-none"
+                />
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAiSummaryDraft(resource.aiSummary || '');
+                      setEditingAiSummary(false);
+                    }}
+                    className="min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold text-[var(--astryx-text-secondary)] hover:bg-[var(--astryx-bg-subtle)]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSaveAiSummary}
+                    className="min-h-[40px] rounded-full bg-[var(--astryx-accent)] px-5 py-2 text-xs font-semibold text-[var(--astryx-accent-ink)] hover:bg-[var(--astryx-accent-hover)]"
+                  >
+                    Save AI summary
+                  </button>
+                </div>
+              </div>
+            ) : aiSummaryLines.length > 0 ? (
+              <div className="rounded-2xl border border-[var(--astryx-border)] bg-[var(--astryx-bg-surface)] p-4 sm:p-5">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--astryx-accent)]">
+                    <Sparkles size={14} />
+                    <span>Key takeaways</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEditingAiSummary(true)}
+                    className="rounded-lg px-2 py-1 text-xs font-medium text-[var(--astryx-text-secondary)] transition-colors hover:bg-[var(--astryx-bg-subtle)] hover:text-[var(--astryx-text-primary)]"
+                  >
+                    Edit
+                  </button>
+                </div>
+                <ul className="space-y-2.5">
+                  {aiSummaryLines.map((line, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[var(--astryx-text-primary)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--astryx-accent)]"
+                      />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-[var(--astryx-border-strong)] bg-[var(--astryx-bg-subtle)]/40 p-5 text-center">
+                <Sparkles size={20} className="mx-auto text-[var(--astryx-text-muted)]" />
+                <p className="mt-2 text-sm font-medium text-[var(--astryx-text-primary)]">
+                  No AI summary yet
+                </p>
+                <p className="mt-1 text-xs text-[var(--astryx-text-muted)]">
+                  Add quick bullet-point takeaways so you can skim this link in seconds.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setEditingAiSummary(true)}
+                  className="mt-3 min-h-[40px] rounded-full bg-[var(--astryx-accent)] px-4 py-2 text-xs font-semibold text-[var(--astryx-accent-ink)] hover:bg-[var(--astryx-accent-hover)]"
+                >
+                  Add AI summary
+                </button>
+              </div>
+            )}
+          </div>
         ) : (
           <div className="space-y-3">
             <label htmlFor="personal-notes-editor" className="sr-only">
@@ -574,7 +725,7 @@ export function ResourceDetailView({
             />
             <div className="flex items-center justify-between">
               <span className="text-xs text-[var(--astryx-text-muted)]">
-                {noteChanged ? 'Unsaved changes' : 'Saved locally in your library'}
+                {noteChanged ? 'Unsaved changes' : 'Saved in your library'}
               </span>
               <button
                 type="button"
@@ -712,6 +863,19 @@ export function ResourceDetailView({
               rows={3}
               value={editDescription}
               onChange={(e) => setEditDescription(e.target.value)}
+              className="mt-1.5 w-full rounded-2xl border border-[var(--astryx-border)] bg-[var(--astryx-bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--astryx-text-primary)] focus:border-[var(--astryx-accent)] focus:bg-[var(--astryx-bg-surface)] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="edit-ai-summary" className="block text-xs font-semibold text-[var(--astryx-text-secondary)]">
+              AI Summary (one bullet per line)
+            </label>
+            <textarea
+              id="edit-ai-summary"
+              rows={4}
+              value={editAiSummary}
+              onChange={(e) => setEditAiSummary(e.target.value)}
               className="mt-1.5 w-full rounded-2xl border border-[var(--astryx-border)] bg-[var(--astryx-bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--astryx-text-primary)] focus:border-[var(--astryx-accent)] focus:bg-[var(--astryx-bg-surface)] focus:outline-none"
             />
           </div>
